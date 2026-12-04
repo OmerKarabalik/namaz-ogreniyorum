@@ -2815,7 +2815,7 @@ class _HomeScreenState extends State<HomeScreen> {
       case PrayerTime.ogle:
         return ['4 Rekat İlk Sünnet', '4 Rekat Farz', '2 Rekat Son Sünnet'];
       case PrayerTime.ikindi:
-        return ['4 Rekat Gaflet Sünneti', '4 Rekat Farz'];
+        return ['4 Rekat Sünnet', '4 Rekat Farz'];
       case PrayerTime.aksam:
         return ['3 Rekat Farz', '2 Rekat Sünnet'];
       case PrayerTime.yatsi:

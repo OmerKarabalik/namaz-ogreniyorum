@@ -388,7 +388,7 @@ class PrayerDatabaseTr {
         parts.add(_buildPart(mezhep, gender, '2 Rekat Son Sünnet', 2, false, time));
         break;
       case PrayerTime.ikindi:
-        parts.add(_buildPart(mezhep, gender, '4 Rekat Gaflet Sünneti', 4, false, time, isIkindiYatsiSunnet: true));
+        parts.add(_buildPart(mezhep, gender, '4 Rekat Sünnet', 4, false, time, isIkindiYatsiSunnet: true));
         parts.add(_buildPart(mezhep, gender, '4 Rekat Farz', 4, true, time));
         break;
       case PrayerTime.aksam:
@@ -451,7 +451,9 @@ class PrayerDatabaseTr {
       title: 'Niyet',
       action: _getNiyetText(mezhep, gender, time, partName),
       imageKey: '${gender.name}_niyet',
-      note: 'Niyetin kalben yapılması farzdır. Dille söylenmesi ise sünnettir (Hanefilerde müstehaptır).',
+      note: mezhep == Mezhep.hanafi
+          ? 'Niyetin kalben yapılması farzdır. Dille söylenmesi ise müstehaptır.'
+          : 'Niyetin kalben yapılması farzdır (rükündür). Dille söylenmesi ise sünnettir.',
     ));
 
     // 2. ADIM: İFTİTAH TEKBİRİ
@@ -481,6 +483,7 @@ class PrayerDatabaseTr {
       ));
 
       // 4. ADIM: RÜKÛ
+      bool isSabahFarzSecondRekat = (time == PrayerTime.sabah && isFarz && rekat == 2);
       steps.add(PrayerStep(
         stepNumber: stepCounter++,
         title: '$rekat. Rekat - Rükû',
@@ -493,12 +496,13 @@ class PrayerDatabaseTr {
         imageKey: '${gender.name}_ruku',
         note: (mezhep == Mezhep.shafii || mezhep == Mezhep.hanbali)
             ? 'Rükûya giderken eller tekrar omuz hizasına kadar kaldırılır (Raf\'ul Yadeyn) ve "Allahu Ekber" denir.'
-            : 'Rükûya giderken eller kaldırılmadan "Allahu Ekber" denir.',
+            : (mezhep == Mezhep.maliki && isSabahFarzSecondRekat
+                ? 'Malikî mezhebinde sabah farzının 2. rekatında kıraatten sonra, rükûya gitmeden önce gizlice Kunut duası (Allâhümme innâ nesteînüke...) okunması müstehaptır.'
+                : 'Rükûya giderken eller kaldırılmadan "Allahu Ekber" denir.'),
         audioPath: 'ruku.mp3',
       ));
 
       // 5. ADIM: RÜKÛDAN DOĞRULMA (İTİDAL)
-      bool isSabahFarzSecondRekat = (time == PrayerTime.sabah && isFarz && rekat == 2);
       steps.add(PrayerStep(
         stepNumber: stepCounter++,
         title: '$rekat. Rekat - İtidal (Doğrulma)',
@@ -546,7 +550,9 @@ class PrayerDatabaseTr {
             ? 'Sol ayak yatırılarak üzerine oturulur, sağ ayak dik tutulur ve parmaklar kıbleye çevrilir. Eller uyluklar üzerine konur.'
             : 'Ayaklar sağa doğru yatırılarak sol kalça üzerine oturulur (Teverrük). Eller uyluklar üzerine konur.',
         imageKey: '${gender.name}_celse',
-        note: 'Secdeler arasında bir miktar durmak (tuma\'nine) farzdır (Şafii/Maliki/Hanbeli) veya vaciptir (Hanefi).',
+        note: mezhep == Mezhep.hanafi
+            ? 'Secdeler arasında bir miktar durmak (tuma\'nine / ta\'dil-i erkân) vaciptir.'
+            : 'Secdeler arasında bir miktar durmak (tuma\'nine) farzdır.',
       ));
 
       // 8. ADIM: SECDE 2
@@ -588,7 +594,13 @@ class PrayerDatabaseTr {
           transcription: 'Es-selâmü aleyküm ve rahmetullâh.',
           translation: 'Allah\'ın selamı ve rahmeti üzerinize olsun.',
           imageKey: '${gender.name}_selam',
-          note: 'Selam verirken omuz başlarına bakılır. Şafiilerde sağa selam vermek farzdır.',
+          note: mezhep == Mezhep.hanafi
+              ? 'Selam verirken omuz başlarına bakılır. Hanefî mezhebinde iki tarafa da selam vermek vaciptir.'
+              : (mezhep == Mezhep.shafii
+                  ? 'Selam verirken omuz başlarına bakılır. Şafiî mezhebinde sağa selam vermek farzdır.'
+                  : (mezhep == Mezhep.maliki
+                      ? 'Selam verirken omuz başlarına bakılır. Malikî mezhebinde tek başına kılınan namazda sadece sağa tek selam vermek farzdır.'
+                      : 'Selam verirken omuz başlarına bakılır. Hanbelî mezhebinde iki tarafa selam vermek rükündür.')),
           audioPath: 'selam_saga.mp3',
         ));
 
@@ -600,20 +612,32 @@ class PrayerDatabaseTr {
           transcription: 'Es-selâmü aleyküm ve rahmetullâh.',
           translation: 'Allah\'ın selamı ve rahmeti üzerinize olsun.',
           imageKey: '${gender.name}_selam_sol',
-          note: 'Sola selam verilerek namaz tamamlanır.',
+          note: mezhep == Mezhep.shafii
+              ? 'Şafiî mezhebinde sola selam vermek sünnettir. Böylece namaz tamamlanır.'
+              : (mezhep == Mezhep.maliki
+                  ? 'Malikî mezhebinde tek başına kılınan namazda sola selam verilmez; yalnızca cemaatle kılınırken imama ve solundakine selam verilir.'
+                  : 'Sola selam verilerek namaz tamamlanır.'),
           audioPath: 'selam_sola.mp3',
         ));
       } else if (isSecondRekatOfFour || isSecondRekatOfThree) {
         // İLK OTURUŞ (2. rekat sonu)
+        final bool readSalliBarikInFirstSit =
+            isIkindiYatsiSunnet && mezhep == Mezhep.hanafi;
         steps.add(PrayerStep(
           stepNumber: stepCounter++,
           title: 'İlk Oturuş (Ka\'de-i Ûlâ)',
           action: _getOturusActionText(mezhep, gender, false),
-          arabicText: 'Ettehiyyâtü okunur.',
-          transcription: 'Ettehiyyâtü lillâhi...',
-          translation: 'Sadece Ettehiyyâtü duası okunur.',
+          arabicText: readSalliBarikInFirstSit
+              ? 'Ettehiyyâtü, Salli ve Barik Duaları okunur.'
+              : 'Ettehiyyâtü okunur.',
+          transcription: readSalliBarikInFirstSit
+              ? 'Ettehiyyâtü lillâhi... Allâhümme salli... Allâhümme bârik...'
+              : 'Ettehiyyâtü lillâhi...',
+          translation: readSalliBarikInFirstSit
+              ? 'Gayr-ı müekked sünnet olduğu için Ettehiyyâtü\'den sonra Salli ve Barik duaları da okunur.'
+              : 'Sadece Ettehiyyâtü duası okunur.',
           imageKey: '${gender.name}_oturus',
-          note: _getOturusNote(mezhep, false),
+          note: _getOturusNote(mezhep, false, isIkindiYatsi: isIkindiYatsiSunnet),
         ));
       }
     }
@@ -822,7 +846,9 @@ class PrayerDatabaseTr {
     steps.add(PrayerStep(
       stepNumber: stepCounter++,
       title: '1. Rekat - Kıyam & Kıraat',
-      action: 'İftitah duası okunur. Besmele çekilerek Fatiha ve zamm-ı sure (A\'la suresi tavsiye edilir) okunur.',
+      action: mezhep == Mezhep.shafii
+          ? 'Veccehtü (İftitah) duası okunur. Besmele çekilerek Fatiha ve A\'la suresi (veya kolay gelen bir sure) okunur.'
+          : 'İftitah duası okunur. Besmele çekilerek Fatiha ve zamm-ı sure (A\'la suresi tavsiye edilir) okunur.',
       imageKey: '${gender.name}_kiyam',
     ));
     _addStandartMovement(steps, gender, 1, ref: stepCounter);
@@ -870,26 +896,31 @@ class PrayerDatabaseTr {
       imageKey: '${gender.name}_ruku',
     ));
 
-    // Ramazan'ın ikinci yarısında Şafiiler rükûdan sonra Kunut okurlar.
+    // Şafii'de Ramazan'ın ikinci yarısında, Hanbeli'de yılın her günü rükûdan sonra Kunut okunur.
+    final bool hasKunutInVitir = (mezhep == Mezhep.shafii || mezhep == Mezhep.hanbali);
     steps.add(PrayerStep(
       stepNumber: stepCounter++,
       title: '3. Rekat - İtidal (Kunut)',
       action: mezhep == Mezhep.shafii
           ? 'Ramazan ayının ikinci yarısında rükûdan doğrulunca eller açılarak Kunut duası okunur.'
-          : 'Rükûdan doğrulunur.',
-      arabicText: mezhep == Mezhep.shafii
+          : (mezhep == Mezhep.hanbali
+              ? 'Rükûdan doğrulduktan sonra (yılın her günü) eller açılarak Kunut duası okunur.'
+              : 'Rükûdan doğrulunur (Malikî mezhebinde Vitir namazında Kunut okunmaz).'),
+      arabicText: hasKunutInVitir
           ? 'اللَّهُمَّ اهْدِنِي فِيمَنْ هَدَيْتَ، وَعَافِنِي فِيمَنْ عَافَيْتَ، وَتَوَلَّنِي فِيمَنْ تَوَلَّيْتَ، وَبَارِكْ لِي فِيمَا أَعْطَيْتَ، وَقِنِي شَرَّ مَا قَضَيْتَ، فَإِنَّكَ تَقْضِي وَلَا يُقْضَى عَلَيْكَ، وَإِنَّهُ لَا يَذِلُّ مَنْ وَالَيْتَ، وَلَا يَعِزُّ مَنْ عَادَيْتَ، تَبَارَكْتَ رَبَّنَا وَتَعَالَيْتَ، فَلَكَ الْحَمْدُ عَلَى مَا قَضَيْتَ، أَسْتَغْفِرُكَ وَأَتُوبُ إِلَيْكَ، وَصَلَّى اللَّهُ عَلَى سَيِّدِنَا مُحَمَّدٍ وَعَلَى آلِهِ وَصَحْبِهِ وَسَلَّمَ.'
           : null,
-      transcription: mezhep == Mezhep.shafii
+      transcription: hasKunutInVitir
           ? 'Allâhümmehdinî fîmen hedeyt. Ve âfinî fîmen âfeyt. Ve tevelleni fîmen tevelleyt. Ve bârik lî fîmâ a‘tayt. Ve kınî şerra mâ kadayt. Feinneke takdî ve lâ yukdâ aleyk. Ve innehû lâ yezillü men vâleyt. Ve lâ ye‘ızzü men âdeyt. Tebârakte rabbenâ ve te‘âleyt. Felekel-hamdü alâ mâ kadayt. Estağfirüke ve etûbü ileyk. Ve sallallâhu alâ seyyidinâ Muhammedin ve alâ âlihî ve sahbihî ve sellem.'
           : null,
-      translation: mezhep == Mezhep.shafii
+      translation: hasKunutInVitir
           ? 'Allah\'ım! Hidayete erdirdiğin kimseler arasında bana da hidayet ver. Âfiyet verdiğin kimseler arasında bana da âfiyet ver. Dost edindiğin kimseler arasında beni de dost edin. Bana verdiğin nimetleri bereketli kıl. Hükmettiğin şeylerin şerrinden beni koru. Şüphesiz hükmü sen verirsin, senin aleyhine hüküm verilemez. Dost edindiğin kimse asla zelil olmaz. Düşman olduğun kimse de asla aziz olmaz. Rabbimiz! Sen yücesin ve mübareksin. Hükmettiğin her şeye hamdolsun. Senden mağfiret diler ve sana tevbe ederim. Allah’ın salât ve selâmı Efendimiz Hz. Muhammed’e, âline ve ashâbına olsun.'
           : null,
-      audioPath: mezhep == Mezhep.shafii ? 'kunut_safii.mp3' : null,
+      audioPath: hasKunutInVitir ? 'kunut_safii.mp3' : null,
       note: mezhep == Mezhep.shafii
           ? 'Ramazan ayının ikinci yarısında rükûdan doğrulunca eller açılarak Kunut duası okunur, secdeye gidilir.'
-          : null,
+          : (mezhep == Mezhep.hanbali
+              ? 'Hanbelî mezhebinde Vitir namazının son rekatında rükûdan sonra yılın her günü Kunut duası okunması sünnettir.'
+              : null),
       imageKey: '${gender.name}_itidal',
     ));
 
@@ -987,16 +1018,19 @@ class PrayerDatabaseTr {
     ));
 
     // 1. Rekat Zevaid Tekbirleri
-    if (mezhep == Mezhep.shafii) {
+    if (mezhep != Mezhep.hanafi) {
+      final int firstTakbirCount = (mezhep == Mezhep.shafii) ? 7 : 6;
       steps.add(PrayerStep(
         stepNumber: stepCounter++,
-        title: '1. Rekat - Zevaid Tekbirleri (7 Defa)',
-        action: 'Peş peşe 7 defa eller omuz hizasına kaldırılarak tekbir alınır. Her tekbirden sonra eller bağlanır. Tekbir aralarında "Sübhânallâhi vel-hamdülillâhi velâ ilâhe illallâhu vallâhu ekber" tesbihi okunur.',
-        arabicText: 'اللهُ أَكْبَرُ (7 Defa)',
+        title: '1. Rekat - Zevaid Tekbirleri ($firstTakbirCount Defa)',
+        action: mezhep == Mezhep.maliki
+            ? 'Peş peşe $firstTakbirCount defa eller omuz hizasına kaldırılarak tekbir alınır (iftitah tekbiriyle toplam 7 olur). Aralarda tesbih okunur.'
+            : 'Peş peşe $firstTakbirCount defa eller omuz hizasına kaldırılarak tekbir alınır. Her tekbirden sonra eller bağlanır. Tekbir aralarında "Sübhânallâhi vel-hamdülillâhi velâ ilâhe illallâhu vallâhu ekber" tesbihi okunur.',
+        arabicText: 'اللهُ أَكْبَرُ ($firstTakbirCount Defa)',
         transcription: 'Allâhu Ekber',
         imageKey: '${gender.name}_tekbir',
         audioPath: 'tekbir.mp3',
-        note: 'Şafiî mezhebinde bayram namazının ilk rekatında kıraatten önce 7 zevaid tekbiri alınması sünnettir.',
+        note: '${mezhep.displayName} mezhebinde bayram namazının ilk rekatında kıraatten önce $firstTakbirCount zevaid tekbiri alınması sünnettir.',
       ));
     } else {
       steps.add(PrayerStep(
@@ -1023,18 +1057,18 @@ class PrayerDatabaseTr {
     _addStandartMovement(steps, gender, 1, ref: stepCounter);
     stepCounter += 5;
 
-    // 2. Rekat Kıyam & Kıraat (Hanafi ve Şafii sırası farklı)
-    if (mezhep == Mezhep.shafii) {
-      // Şafii: 5 Tekbir -> Fatiha + Sure
+    // 2. Rekat Kıyam & Kıraat (Hanefi ve diğer mezhepler sırası farklı)
+    if (mezhep != Mezhep.hanafi) {
+      // Şafii, Maliki, Hanbeli: 5 Tekbir -> Fatiha + Sure
       steps.add(PrayerStep(
         stepNumber: stepCounter++,
         title: '2. Rekat - Zevaid Tekbirleri (5 Defa)',
-        action: 'Kıyam duruşuna geçilince, kıraatten önce peş peşe 5 defa eller kaldırılılarak tekbir alınır. Her tekbirden sonra eller bağlanır ve aralarda tesbih okunur.',
+        action: 'Kıyam duruşuna geçilince, kıraatten önce peş peşe 5 defa eller kaldırılarak tekbir alınır ve aralarda tesbih okunur.',
         arabicText: 'اللهُ أَكْبَرُ (5 Defa)',
         transcription: 'Allâhu Ekber',
         imageKey: '${gender.name}_tekbir',
         audioPath: 'tekbir.mp3',
-        note: 'Şafiî mezhebinde ikinci rekatın kıraatinden önce 5 zevaid tekbiri alınır.',
+        note: '${mezhep.displayName} mezhebinde ikinci rekatın kıraatinden önce 5 zevaid tekbiri alınır.',
       ));
 
       steps.add(PrayerStep(
@@ -1156,9 +1190,7 @@ class PrayerDatabaseTr {
     steps.add(PrayerStep(
       stepNumber: stepCounter++,
       title: '1. Tekbir (İftitah) & Başlangıç',
-      action: gender == Gender.male
-          ? 'Eller kulak hizasına kaldırılarak "Allahu Ekber" denir ve göbek altında bağlanır.'
-          : 'Eller göğüs hizasına kaldırılarak "Allahu Ekber" denir ve göğüs üzerinde bağlanır.',
+      action: _getTekbirText(mezhep, gender),
       arabicText: 'اللهُ أَكْبَرُ',
       transcription: 'Allâhu Ekber',
       imageKey: '${gender.name}_tekbir',
@@ -1166,27 +1198,39 @@ class PrayerDatabaseTr {
     ));
 
     // 1. Tekbir Okuması
+    final bool cenazeReadsFatiha = (mezhep == Mezhep.shafii || mezhep == Mezhep.hanbali);
+    final bool cenazeRaisesHandsEachTakbir = (mezhep == Mezhep.shafii || mezhep == Mezhep.hanbali);
     steps.add(PrayerStep(
       stepNumber: stepCounter++,
       title: '1. Tekbir Okuması',
-      action: mezhep == Mezhep.shafii
+      action: cenazeReadsFatiha
           ? 'Eûzü Besmele çekilerek sessizce Fatiha Suresi okunur.'
-          : 'Sübhaneke duası "ve celle senâük" ibaresiyle birlikte okunur.',
-      arabicText: mezhep == Mezhep.shafii ? 'Fatiha Suresi' : 'Sübhaneke (ve celle senâük ile)',
+          : (mezhep == Mezhep.maliki
+              ? 'Sübhaneke veya Fatiha okunmaksızın doğrudan Allah\'a hamd ve ölüye dua edilir.'
+              : 'Sübhaneke duası "ve celle senâük" ibaresiyle birlikte okunur.'),
+      arabicText: cenazeReadsFatiha
+          ? 'Fatiha Suresi'
+          : (mezhep == Mezhep.maliki ? 'Allah\'a Hamd ve Dua' : 'Sübhaneke (ve celle senâük ile)'),
       imageKey: '${gender.name}_kiyam',
-      note: 'Hanefilerde cenaze namazında Fatiha dua niyetiyle okunabilir ancak Sübhaneke okunması esastır. Şafiîlerde ise Fatiha farzdır.',
+      note: cenazeReadsFatiha
+          ? '${mezhep.displayName} mezhebinde cenaze namazında 1. tekbirden sonra Fatiha suresini okumak farzdır.'
+          : (mezhep == Mezhep.maliki
+              ? 'Malikî mezhebinde cenaze namazında Fatiha okunmaz; her tekbirden sonra hamd ve dua edilir.'
+              : 'Hanefî mezhebinde cenaze namazında 1. tekbirden sonra Sübhaneke duası ("ve celle senâük" ilavesiyle) okunur.'),
     ));
 
     // 2. Tekbir
     steps.add(PrayerStep(
       stepNumber: stepCounter++,
       title: '2. Tekbir & Salavatlar',
-      action: mezhep == Mezhep.shafii
+      action: cenazeRaisesHandsEachTakbir
           ? 'Eller omuz hizasına kaldırılarak ikinci tekbir alınır ve tekrar bağlanır. Salli ve Barik duaları okunur.'
           : 'Eller kaldırılmadan sadece "Allahu Ekber" denilerek ikinci tekbir alınır. Salli ve Barik duaları okunur.',
       arabicText: 'Allâhumme Salli & Allâhumme Bârik',
       imageKey: '${gender.name}_kiyam',
-      note: 'Şafiî mezhebinde cenaze namazının her tekbirinde elleri kaldırmak sünnettir. Hanefîlerde ise sadece ilk tekbirde eller kaldırılır.',
+      note: cenazeRaisesHandsEachTakbir
+          ? '${mezhep.displayName} mezhebinde cenaze namazının her tekbirinde elleri omuz hizasına kaldırmak sünnettir.'
+          : '${mezhep.displayName} mezhebinde sadece ilk tekbirde eller kaldırılır, diğer tekbirlerde eller kaldırılmaz.',
       audioPath: 'Allahümme_Salli_Barik.mp3',
     ));
 
@@ -1194,7 +1238,7 @@ class PrayerDatabaseTr {
     steps.add(PrayerStep(
       stepNumber: stepCounter++,
       title: '3. Tekbir & Cenaze Duası',
-      action: mezhep == Mezhep.shafii
+      action: cenazeRaisesHandsEachTakbir
           ? 'Eller omuz hizasına kaldırılarak üçüncü tekbir alınır. Cenaze duası (veya bilmeyenler için Rabbena duaları) okunur.'
           : 'Eller kaldırılmadan üçüncü tekbir alınır. Cenaze duası (veya bilmeyenler için Rabbena duaları) okunur.',
       arabicText: 'Cenaze Duası / Rabbena Duaları',
@@ -1207,7 +1251,7 @@ class PrayerDatabaseTr {
     steps.add(PrayerStep(
       stepNumber: stepCounter++,
       title: '4. Tekbir',
-      action: mezhep == Mezhep.shafii
+      action: cenazeRaisesHandsEachTakbir
           ? 'Eller omuz hizasına kaldırılarak dördüncü tekbir alınır. Kısa bir süre ayakta beklendikten sonra eller yanlara salınır.'
           : 'Eller kaldırılmadan dördüncü tekbir alınır ve eller yanlara salınır (Cenaze namazında dördüncü tekbirden sonra eller salınır).',
       arabicText: 'اللهُ أَكْبَرُ',
@@ -1439,8 +1483,9 @@ class PrayerDatabaseTr {
     StringBuffer transcription = StringBuffer();
     StringBuffer translation = StringBuffer();
 
-    // 1. İftitah Duası (1. Rekatta veya İkindi/Yatsı sünnetlerinde 3. rekatta)
-    bool readIftitah = ((rekat == 1) || (isIkindiYatsi && rekat == 3)) && mezhep != Mezhep.maliki;
+    // 1. İftitah Duası (1. Rekatta veya Hanefî/Hanbelî'de İkindi/Yatsı sünnetlerinin 3. rekatında)
+    bool readIftitah = ((rekat == 1) && mezhep != Mezhep.maliki) ||
+        (isIkindiYatsi && rekat == 3 && (mezhep == Mezhep.hanafi || mezhep == Mezhep.hanbali));
     if (readIftitah) {
       if (mezhep == Mezhep.shafii && rekat == 1) {
         arabic.writeln('[ŞAFİİ İFTİTAH DUASI (VECCEHTÜ)]');
@@ -1537,11 +1582,24 @@ class PrayerDatabaseTr {
     }
   }
 
-  static String _getOturusNote(Mezhep mezhep, bool isLast) {
+  static String _getOturusNote(Mezhep mezhep, bool isLast, {bool isIkindiYatsi = false}) {
     if (isLast) {
-      return 'Son oturuşta sırasıyla Ettehiyyâtü, Salli-Barik ve Rabbena duaları okunur. Şafii, Maliki ve Hanbelilerde bu oturuşta Teverrük şekli sünnettir.';
+      if (mezhep == Mezhep.hanafi) {
+        return 'Son oturuşta sırasıyla Ettehiyyâtü, Salli-Barik ve Rabbena duaları okunur.';
+      } else if (mezhep == Mezhep.shafii) {
+        return 'Son oturuşta Ettehiyyâtü ve Salli-Barik duaları okunur; ardından Rabbena duaları okunup Teverrük oturuşu yapılır.';
+      }
+      return 'Son oturuşta sırasıyla Ettehiyyâtü, Salli-Barik ve Rabbena duaları okunur. Bu oturuşta Teverrük şekli sünnettir.';
     }
-    return 'İlk oturuşta sadece Ettehiyyâtü duası okunur (Hanafi/Şafii). Hanefilerde teşehhüd esnasında kelime-i şehadet getirirken parmak kaldırmak müstehaptır.';
+    if (mezhep == Mezhep.hanafi) {
+      if (isIkindiYatsi) {
+        return 'Hanefî mezhebinde ikindi ve yatsının ilk sünnetlerinde ilk oturuşta Ettehiyyâtü ile birlikte Salli ve Barik duaları da okunur. Teşehhüdde kelime-i şehadet getirirken parmak kaldırmak müstehaptır.';
+      }
+      return 'İlk oturuşta sadece Ettehiyyâtü duası okunur. Teşehhüd esnasında kelime-i şehadet getirirken parmak kaldırmak müstehaptır.';
+    } else if (mezhep == Mezhep.shafii) {
+      return 'Şafiî mezhebinde ilk oturuşta sadece Ettehiyyâtü duası okunur.';
+    }
+    return 'İlk oturuşta sadece Ettehiyyâtü duası okunur.';
   }
 
   static List<DuaSurah> getKiyamRecitationsList(
@@ -1592,16 +1650,27 @@ class PrayerDatabaseTr {
 
   static List<DuaSurah> getOturusRecitationsList(Mezhep mezhep, bool isLast) {
     final all = getDuaSurahs();
+    final DuaSurah ettehiyyatu = mezhep == Mezhep.shafii
+        ? DuaSurah(
+            audioFileName: 'ettehiyyatu_safii.mp3',
+            name: 'Ettehiyyatü (Şafiî)',
+            arabic: 'التَّحِيَّاتُ الْمُبَارَكَاتُ الصَّلَوَاتُ الطَّيِّبَاتُ لِلَّهِ. السَّلَامُ عَلَيْكَ أَيُّهَا النَّبِيُّ وَرَحْمَةُ اللَّهِ وَبَرَكَاتُهُ. السَّلَامُ عَلَيْنَا وَعَلَى عِبَادِ اللَّهِ الصَّالِحِينَ. أَشْهَدُ أَنْ لَا إِلَهَ إِلَّا اللَّهُ وَأَشْهَدُ أَنَّ مُحَمَّدًا رَسُولُ اللَّهِ.',
+            transcription: 'Ettehıyyâtül-mübârekâtüs-salavâtüt-tayyibâtü lillâh. Esselâmü aleyke eyyühen-nebiyyü ve rahmetullâhi ve berekâtüh. Esselâmü aleynâ ve alâ ibâdillâhis-sâlihîn. Eşhedü en lâ ilâhe illallâh ve eşhedü enne Muhammeden resûlullâh.',
+            translation: 'Bütün mübarek sözler, dualar, namazlar ve güzel işler Allah\'a mahsustur. Ey Peygamber! Allah\'ın selamı, rahmeti ve bereketi senin üzerine olsun. Selam bizim üzerimize ve Allah\'ın salih kullarının üzerine olsun. Şahitlik ederim ki Allah\'tan başka ilah yoktur ve yine şahitlik ederim ki Muhammed Allah\'ın elçisidir.',
+            description: 'Şafiî mezhebinde namaz oturuşlarında okunan teşehhüd (Ettehiyyatü) duasıdır.',
+          )
+        : all.firstWhere((element) => element.audioFileName == 'ettehiyyatu.mp3');
+
     if (isLast) {
       return [
-        all.firstWhere((element) => element.audioFileName == 'ettehiyyatu.mp3'),
+        ettehiyyatu,
         all.firstWhere((element) => element.audioFileName == 'salli.mp3'),
         all.firstWhere((element) => element.audioFileName == 'barik.mp3'),
         all.firstWhere((element) => element.audioFileName == 'rabbena.mp3'),
       ];
     } else {
       return [
-        all.firstWhere((element) => element.audioFileName == 'ettehiyyatu.mp3'),
+        ettehiyyatu,
       ];
     }
   }
