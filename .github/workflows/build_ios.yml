@@ -35,7 +35,8 @@ jobs:
 
       - name: Pre-compile Flutter iOS Release Assets
         run: |
-          flutter build ios --release --no-codesign --build-name=1.0.1 --build-number=${{ github.run_number }}
+          BUILD_NAME=$(grep '^version:' pubspec.yaml | sed 's/version: *//;s/+.*//' | tr -d '\r')
+          flutter build ios --release --no-codesign --build-name="$BUILD_NAME" --build-number=${{ github.run_number }}
 
       - name: Sign, Build IPA and Upload to App Store Connect
         env:
