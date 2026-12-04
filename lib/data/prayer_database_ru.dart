@@ -471,15 +471,23 @@ class PrayerDatabaseRu {
           audioPath: 'selam_sola.mp3',
         ));
       } else if (isSecondRekatOfFour || isSecondRekatOfThree) {
+        final bool readSalliBarikInFirstSit =
+            isIkindiYatsiSunnet && mezhep == Mezhep.hanafi;
         steps.add(PrayerStep(
           stepNumber: stepCounter++,
           title: 'Первое сидение',
           action: _getOturusActionText(mezhep, gender, false),
-          arabicText: 'Прочтите Ат-Тахият.',
-          transcription: 'Ат-тахияту лилляхи...',
-          translation: 'Читается только мольба Ат-Тахият.',
+          arabicText: readSalliBarikInFirstSit
+              ? 'Прочтите Ат-Тахият, Салли и Барик.'
+              : 'Прочтите Ат-Тахият.',
+          transcription: readSalliBarikInFirstSit
+              ? 'Ат-тахияту лилляхи... Аллахумма Салли... Аллахумма Барик...'
+              : 'Ат-тахияту лилляхи...',
+          translation: readSalliBarikInFirstSit
+              ? 'Поскольку это сунна гайр-муаккада, после Ат-Тахията также читаются мольбы Салли и Барик.'
+              : 'Читается только мольба Ат-Тахият.',
           imageKey: '${gender.name}_oturus',
-          note: _getOturusNote(mezhep, false),
+          note: _getOturusNote(mezhep, false, isIkindiYatsi: isIkindiYatsiSunnet),
         ));
       }
     }
@@ -718,25 +726,30 @@ class PrayerDatabaseRu {
       imageKey: '${gender.name}_ruku',
     ));
 
+    final bool hasKunutInVitir = (mezhep == Mezhep.shafii || mezhep == Mezhep.hanbali);
     steps.add(PrayerStep(
       stepNumber: stepCounter++,
       title: 'Ракаат 3 - Поднятие (Кунут)',
       action: mezhep == Mezhep.shafii
           ? 'Во второй половине Рамадана, выпрямившись из руку\', поднимите руки и прочтите дуа Кунут.'
-          : 'Поднимитесь с Руку.',
-      arabicText: mezhep == Mezhep.shafii
+          : (mezhep == Mezhep.hanbali
+              ? 'Выпрямившись из руку\' (в любой день года), поднимите руки и прочтите дуа Кунут.'
+              : 'Поднимитесь с Руку (в маликитском мазхабе в молитве Витр Кунут не читается).'),
+      arabicText: hasKunutInVitir
           ? 'اللَّهُمَّ اهْدِنِي فِيمَنْ هَدَيْتَ، وَعَافِنِي فِيمَنْ عَافَيْتَ، وَتَوَلَّنِي فِيمَنْ تَوَلَّيْتَ، وَبَارِكْ لِي فِيمَا أَعْطَيْتَ، وَقِنِي شَرَّ مَا قَضَيْتَ، فَإِنَّكَ تَقْضِي وَلَا يُقْضَى عَلَيْكَ، وَإِنَّهُ لَا يَذِلُّ مَنْ وَالَيْتَ، وَلَا يَعِزُّ مَنْ عَادَيْتَ، تَبَارَكْتَ رَبَّنَا وَتَعَالَيْتَ، فَلَكَ الْحَمْدُ عَلَى مَا قَضَيْتَ، أَسْتَغْفِرُكَ وَأَتُوبُ إِلَيْكَ، وَصَلَّى اللَّهُ عَلَى سَيِّدِنَا مُحَمَّدٍ وَعَلَى آلِهِ وَصَحْبِهِ وَسَلَّمَ.'
           : null,
-      transcription: mezhep == Mezhep.shafii
+      transcription: hasKunutInVitir
           ? 'Аллахумма-хдини фиман хадайт, ва ‘афини фиман ‘афайт, ва тавалляни фиман тавалляйт, ва барик ли фима а‘тайт, ва кыни шарра ма кадайт, фа-иннака такды ва ля юкда ‘аляйк, ва иннаху ля язиллю мав-валяйт, ва ля я‘иззу ман ‘адайт, табаракта Раббана ва та‘аляйт, фа-лякаль-хамду ‘аля ма кадайт, астагфирука ва атубу иляйк, ва салляллаху ‘аля саййидина Мухаммадин ва ‘аля алихи ва сахбихи ва саллям.'
           : null,
-      translation: mezhep == Mezhep.shafii
+      translation: hasKunutInVitir
           ? 'О Аллах, веди меня прямым путем в числе тех, кого Ты повел прямым путем. Избавь меня от бед в числе тех, кого Ты избавил. Возьми меня под Свое покровительство в числе тех, кого Ты взял под Свое покровительство. Благослови меня в том, что Ты даровал, и защити меня от зла того, что Ты предопределил. Воистину, Ты судишь, и никто не может судить Тебя. Поистине, не будет унижен тот, кого Ты поддержал, и не обретет величия тот, с кем Ты враждуешь. Благословен Ты, Господь наш, и Превознесен! Хвала Тебе за то, что Ты решил. Я прошу у Тебя прощения и приношу Тебе свое покаяние. Да благословит Аллах и приветствует нашего господина Мухаммада, его семью и его сподвижников.'
           : null,
-      audioPath: mezhep == Mezhep.shafii ? 'kunut_safii.mp3' : null,
+      audioPath: hasKunutInVitir ? 'kunut_safii.mp3' : null,
       note: mezhep == Mezhep.shafii
           ? 'В шафиитском мазхабе чтение дуа Кунут после руку\' в последнем ракаате молитвы Витр во второй половине месяца Рамадан является сунной.'
-          : null,
+          : (mezhep == Mezhep.hanbali
+              ? 'В ханбалитском мазхабе чтение дуа Кунут после руку\' в последнем ракаате молитвы Витр является сунной во все дни года.'
+              : null),
       imageKey: '${gender.name}_itidal',
     ));
 
@@ -823,16 +836,22 @@ class PrayerDatabaseRu {
       imageKey: '${gender.name}_kiyam',
     ));
 
-    if (mezhep == Mezhep.shafii) {
+    if (mezhep != Mezhep.hanafi) {
+      final int firstTakbirCount = (mezhep == Mezhep.shafii) ? 7 : 6;
+      final String mezhepNameRu = mezhep == Mezhep.shafii
+          ? 'шафиитском'
+          : (mezhep == Mezhep.maliki ? 'маликитском' : 'ханбалитском');
       steps.add(PrayerStep(
         stepNumber: stepCounter++,
-        title: 'Ракаат 1 - Дополнительные Такбиры (7 Раз)',
-        action: 'Поднимите руки до плеч и скажите "Аллаху Акбар" 7 раз. Складывайте руки после каждого такбира. Читайте "Субханаллахи валь-хамдулиллях..." между ними.',
-        arabicText: 'اللهُ أَكْبَرُ (7 раз)',
+        title: 'Ракаат 1 - Дополнительные Такбиры ($firstTakbirCount Раз)',
+        action: mezhep == Mezhep.maliki
+            ? 'Поднимите руки до плеч и скажите "Аллаху Акбар" $firstTakbirCount раз подряд (всего 7 вместе со вступительным такбиром). Читайте тасбих между ними.'
+            : 'Поднимите руки до плеч и скажите "Аллаху Акбар" $firstTakbirCount раз подряд. Складывайте руки после каждого такбира. Читайте "Субханаллахи валь-хамдулиллях..." между ними.',
+        arabicText: 'اللهُ أَكْبَرُ ($firstTakbirCount раз)',
         transcription: 'Аллаху Акбар',
         imageKey: '${gender.name}_tekbir',
         audioPath: 'tekbir.mp3',
-        note: 'Читается перед началом Кыраата в шафиитском мазхабе.',
+        note: 'В $mezhepNameRu мазхабе эти дополнительные такбиры являются сунной перед началом Кыраата в первом ракаате.',
       ));
     } else {
       steps.add(PrayerStep(
@@ -857,15 +876,19 @@ class PrayerDatabaseRu {
     _addStandartMovement(steps, gender, 1, ref: stepCounter);
     stepCounter += 5;
 
-    if (mezhep == Mezhep.shafii) {
+    if (mezhep != Mezhep.hanafi) {
+      final String mezhepNameRu = mezhep == Mezhep.shafii
+          ? 'шафиитском'
+          : (mezhep == Mezhep.maliki ? 'маликитском' : 'ханбалитском');
       steps.add(PrayerStep(
         stepNumber: stepCounter++,
         title: 'Ракаат 2 - Дополнительные Такбиры (5 Раз)',
-        action: 'Прочтите "Аллаху Акбар" 5 раз перед Кыраатом, складывая руки и читая тасбих между ними.',
+        action: 'Перед Кыраатом поднимите руки и скажите "Аллаху Акбар" 5 раз подряд, читая тасбих между ними.',
         arabicText: 'اللهُ أَكْبَرُ (5 раз)',
         transcription: 'Аллаху Акбар',
         imageKey: '${gender.name}_tekbir',
         audioPath: 'tekbir.mp3',
+        note: 'В $mezhepNameRu мазхабе во втором ракаате перед Кыраатом произносятся 5 дополнительных такбиров.',
       ));
 
       steps.add(PrayerStep(
@@ -978,42 +1001,54 @@ class PrayerDatabaseRu {
     steps.add(PrayerStep(
       stepNumber: stepCounter++,
       title: '1-й Такбир',
-      action: gender == Gender.male
-          ? 'Поднимите руки до мочек ушей, скажите "Аллаху Акбар" и сложите их ниже пупка.'
-          : 'Поднимите руки до уровня груди, скажите "Аллаху Акбар" и сложите их на груди.',
+      action: _getTekbirText(mezhep, gender),
       arabicText: 'اللهُ أَكْبَرُ',
       transcription: 'Аллаху Акбар',
       imageKey: '${gender.name}_tekbir',
       audioPath: 'tekbir.mp3',
     ));
 
+    final bool cenazeReadsFatiha = (mezhep == Mezhep.shafii || mezhep == Mezhep.hanbali);
+    final bool cenazeRaisesHandsEachTakbir = (mezhep == Mezhep.shafii || mezhep == Mezhep.hanbali);
     steps.add(PrayerStep(
       stepNumber: stepCounter++,
       title: 'Чтение после 1-го Такбира',
-      action: mezhep == Mezhep.shafii
-          ? 'Прочтите суру Фатиха про себя.'
-          : 'Прочтите Субханака с фразой "ва джалля санаука".',
-      arabicText: mezhep == Mezhep.shafii ? 'Аль-Фатиха' : 'Субханака (с ва джалля санаука)',
+      action: cenazeReadsFatiha
+          ? 'Произнесите А\'узу-Бисмиллях и прочтите суру Аль-Фатиха про себя.'
+          : (mezhep == Mezhep.maliki
+              ? 'Не читая Субханака или Фатиху, воздайте хвалу Аллаху и совершите дуа за умершего.'
+              : 'Прочтите Субханака с фразой "ва джалля санаука".'),
+      arabicText: cenazeReadsFatiha
+          ? 'Аль-Фатиха'
+          : (mezhep == Mezhep.maliki ? 'Хвала Аллаху и дуа' : 'Субханака (с ва джалля санаука)'),
       imageKey: '${gender.name}_kiyam',
-      note: 'Чтение Фатихи является фардом в шафиитском мазхабе. В ханафитском мазхабе основным чтением является Субханака.',
+      note: cenazeReadsFatiha
+          ? 'В ${mezhep == Mezhep.shafii ? 'шафиитском' : 'ханбалитском'} мазхабе чтение суры Аль-Фатиха после 1-го такбира в погребальной молитве является фардом.'
+          : (mezhep == Mezhep.maliki
+              ? 'В маликитском мазхабе сура Аль-Фатиха в погребальной молитве не читается; после каждого такбира произносятся хвала Аллаху и дуа.'
+              : 'В ханафитском мазхабе после 1-го такбира читается Субханака (с добавлением "ва джалля санаука").'),
     ));
 
     steps.add(PrayerStep(
       stepNumber: stepCounter++,
       title: '2-й Такбир и Салават',
-      action: mezhep == Mezhep.shafii
+      action: cenazeRaisesHandsEachTakbir
           ? 'Поднимите руки до плеч, сделайте 2-й такбир, снова сложите их и прочтите Аллахумма Салли и Барик.'
           : 'Сделайте 2-й такбир, не поднимая рук, и прочтите Аллахумма Салли и Барик.',
       arabicText: 'Аллахумма Салли и Аллахумма Барик',
       imageKey: '${gender.name}_kiyam',
-      note: 'Поднятие рук при каждом такбире является сунной в шафиитском мазхабе.',
+      note: cenazeRaisesHandsEachTakbir
+          ? 'В ${mezhep == Mezhep.shafii ? 'шафиитском' : 'ханбалитском'} мазхабе поднятие рук до плеч при каждом такбире является сунной.'
+          : 'В ${mezhep == Mezhep.hanafi ? 'ханафитском' : 'маликитском'} мазхабе руки поднимаются только при первом такбире, а при остальных такбирах не поднимаются.',
       audioPath: 'Allahümme_Salli_Barik.mp3',
     ));
 
     steps.add(PrayerStep(
       stepNumber: stepCounter++,
       title: '3-й Такбир и Мольба Джаназа',
-      action: 'Сделайте 3-й такбир. Прочтите специальную погребальную мольбу за умершего.',
+      action: cenazeRaisesHandsEachTakbir
+          ? 'Поднимите руки до плеч и сделайте 3-й такбир. Прочтите специальную погребальную мольбу за умершего.'
+          : 'Не поднимая рук, сделайте 3-й такбир. Прочтите специальную погребальную мольбу за умершего.',
       arabicText: 'Погребальная мольба',
       imageKey: '${gender.name}_kiyam',
       note: 'Искренние молитвы возносятся за умершего.',
@@ -1023,9 +1058,9 @@ class PrayerDatabaseRu {
     steps.add(PrayerStep(
       stepNumber: stepCounter++,
       title: '4-й Такбир',
-      action: mezhep == Mezhep.shafii
-          ? 'Сделайте 4-й такбир, сделайте короткую паузу стоя, затем опустите руки по швам.'
-          : 'Сделайте 4-й такбир и сразу опустите руки по швам.',
+      action: cenazeRaisesHandsEachTakbir
+          ? 'Поднимите руки до плеч и сделайте 4-й такбир, сделайте короткую паузу стоя, затем опустите руки по швам.'
+          : 'Не поднимая рук, сделайте 4-й такбир и сразу опустите руки по швам.',
       arabicText: 'اللهُ أَكْبَرُ',
       transcription: 'Аллаху Акбар',
       translation: 'Аллах Велик.',
@@ -1206,7 +1241,8 @@ class PrayerDatabaseRu {
     StringBuffer transcription = StringBuffer();
     StringBuffer translation = StringBuffer();
 
-    bool readIftitah = ((rekat == 1) || (isIkindiYatsi && rekat == 3)) && mezhep != Mezhep.maliki;
+    bool readIftitah = ((rekat == 1) && mezhep != Mezhep.maliki) ||
+        (isIkindiYatsi && rekat == 3 && (mezhep == Mezhep.hanafi || mezhep == Mezhep.hanbali));
     if (readIftitah) {
       if (mezhep == Mezhep.shafii && rekat == 1) {
         arabic.writeln('[ВСТУПИТЕЛЬНАЯ МОЛЬБА ШАФИИ (ВАДЖДЖАХТУ)]');
@@ -1294,9 +1330,12 @@ class PrayerDatabaseRu {
     }
   }
 
-  static String _getOturusNote(Mezhep mezhep, bool isLast) {
+  static String _getOturusNote(Mezhep mezhep, bool isLast, {bool isIkindiYatsi = false}) {
     if (isLast) {
       return 'В последнем сидении прочтите мольбы Ташаххуд, Салли, Барик и Раббана.';
+    }
+    if (mezhep == Mezhep.hanafi && isIkindiYatsi) {
+      return 'В ханафитском мазхабе в первых сидениях сунны Аср и Иша вместе с Ат-Тахиятом также читаются мольбы Салли и Барик.';
     }
     return 'В первом сидении прочтите только мольбу Ташаххуд (Ат-Тахият).';
   }
@@ -1343,16 +1382,27 @@ class PrayerDatabaseRu {
 
   static List<DuaSurah> getOturusRecitationsList(Mezhep mezhep, bool isLast) {
     final all = getDuaSurahs();
+    final DuaSurah ettehiyyatu = mezhep == Mezhep.shafii
+        ? DuaSurah(
+            audioFileName: 'ettehiyyatu_safii.mp3',
+            name: 'Ат-Тахият (Шафии)',
+            arabic: 'التَّحِيَّاتُ الْمُبَارَكَاتُ الصَّلَوَاتُ الطَّيِّبَاتُ لِلَّهِ. السَّلَامُ عَلَيْكَ أَيُّهَا النَّبِيُّ وَرَحْمَةُ اللَّهِ وَبَرَكَاتُهُ. السَّلَامُ عَلَيْنَا وَعَلَى عِبَادِ اللَّهِ الصَّالِحِينَ. أَشْهَدُ أَنْ لَا إِلَهَ إِلَّا اللَّهُ وَأَشْهَدُ أَنَّ مُحَمَّدًا رَسُولُ اللَّهِ.',
+            transcription: 'Ettehıyyâtül-mübârekâtüs-salavâtüt-tayyibâtü lillâh. Esselâmü aleyke eyyühen-nebiyyü ve rahmetullâhi ve berekâtüh. Esselâmü aleynâ ve alâ ibâdillâhis-sâlihîn. Eşhedü en lâ ilâhe illallâh ve eşhedü enne Muhammeden resûlullâh.',
+            translation: 'Все благословенные слова, молитвы и благие дела принадлежат Аллаху. Мир тебе, о Пророк, милость Аллаха и Его благословение. Мир нам и праведным рабам Аллаха. Свидетельствую, что нет божества, кроме Аллаха, и свидетельствую, что Мухаммад — Посланник Аллаха.',
+            description: 'Мольба Ташаххуд (Ат-Тахият), читаемая в сидениях намаза в шафиитском мазхабе.',
+          )
+        : all.firstWhere((element) => element.audioFileName == 'ettehiyyatu.mp3');
+
     if (isLast) {
       return [
-        all.firstWhere((element) => element.audioFileName == 'ettehiyyatu.mp3'),
+        ettehiyyatu,
         all.firstWhere((element) => element.audioFileName == 'salli.mp3'),
         all.firstWhere((element) => element.audioFileName == 'barik.mp3'),
         all.firstWhere((element) => element.audioFileName == 'rabbena.mp3'),
       ];
     } else {
       return [
-        all.firstWhere((element) => element.audioFileName == 'ettehiyyatu.mp3'),
+        ettehiyyatu,
       ];
     }
   }

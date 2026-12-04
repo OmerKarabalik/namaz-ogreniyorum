@@ -471,13 +471,21 @@ class PrayerDatabaseIt {
           audioPath: 'selam_sola.mp3',
         ));
       } else if (isSecondRekatOfFour || isSecondRekatOfThree) {
+        final bool readSalliBarikInFirstSit =
+            isIkindiYatsiSunnet && mezhep == Mezhep.hanafi;
         steps.add(PrayerStep(
           stepNumber: stepCounter++,
           title: 'Prima Seduta',
           action: _getOturusActionText(mezhep, gender, false),
-          arabicText: 'Recita At-Tahiyyat.',
-          transcription: 'At-tahiyyatu lillahi...',
-          translation: 'Viene letta solo la supplica di At-Tahiyyat.',
+          arabicText: readSalliBarikInFirstSit
+              ? 'Recita At-Tahiyyat, Salli e Barik.'
+              : 'Recita At-Tahiyyat.',
+          transcription: readSalliBarikInFirstSit
+              ? 'At-tahiyyatu lillahi... Allahumma salli... Allahumma barik...'
+              : 'At-tahiyyatu lillahi...',
+          translation: readSalliBarikInFirstSit
+              ? 'Poiché è una sunnah ghayr mu\'akkadah, dopo At-Tahiyyat si recitano anche Salli e Barik.'
+              : 'Viene letta solo la supplica di At-Tahiyyat.',
           imageKey: '${gender.name}_oturus',
           note: _getOturusNote(mezhep, false),
         ));
@@ -718,25 +726,30 @@ class PrayerDatabaseIt {
       imageKey: '${gender.name}_ruku',
     ));
 
+    final bool hasKunutInVitir = (mezhep == Mezhep.shafii || mezhep == Mezhep.hanbali);
     steps.add(PrayerStep(
       stepNumber: stepCounter++,
       title: 'Rakat 3 - Risalita (Qunut)',
       action: mezhep == Mezhep.shafii
           ? 'Nella seconda metà del Ramadan, dopo esserti alzato dal ruku, alza le mani e recita la supplica del Qunut.'
-          : 'Alzati dal Rukû.',
-      arabicText: mezhep == Mezhep.shafii
+          : (mezhep == Mezhep.hanbali
+              ? 'Dopo esserti alzato dal ruku (ogni giorno dell\'anno), alza le mani e recita la supplica del Qunut.'
+              : 'Alzati dal Rukû (nella scuola Maliki non si recita il Qunut nella preghiera Vitr).'),
+      arabicText: hasKunutInVitir
           ? 'اللَّهُمَّ اهْدِنِي فِيمَنْ هَدَيْتَ، وَعَافِنِي فِيمَنْ عَافَيْتَ، وَتَوَلَّنِي فِيمَنْ تَوَلَّيْتَ، وَبَارِكْ لِي فِيمَا أَعْطَيْتَ، وَقِنِي شَرَّ مَا قَضَيْتَ، فَإِنَّكَ تَقْضِي وَلَا يُقْضَى عَلَيْكَ، وَإِنَّهُ لَا يَذِلُّ مَنْ وَالَيْتَ، وَلَا يَعِزُّ مَنْ عَادَيْتَ، تَبَارَكْتَ رَبَّنَا وَتَعَالَيْتَ، فَلَكَ الْحَمْدُ عَلَى مَا قَضَيْتَ، أَسْتَغْفِرُكَ وَأَتُوبُ إِلَيْكَ، وَصَلَّى اللَّهُ عَلَى سَيِّدِنَا مُحَمَّدٍ وَعَلَى آلِهِ وَصَحْبِهِ وَسَلَّمَ.'
           : null,
-      transcription: mezhep == Mezhep.shafii
+      transcription: hasKunutInVitir
           ? 'Allahummahdini fiman hadayt, wa \'afini fiman \'afayt, wa tawallani fiman tawallayt, wa barik li fima a\'tayt, wa qini sharra ma qadayt, fa-innaka taqdi wa la yuqda \'alayk, wa innahu la yadhillu man walayt, wa la ya\'izzu man \'adayt, tabarakta rabbana wa ta\'alayt, falakal-hamdu \'ala ma qadayt, astaghfiruka wa atubu ilayk, wa sallallahu \'ala sayyidina Muhammadin wa \'ala alihi wa sahbihi wa sallam.'
           : null,
-      translation: mezhep == Mezhep.shafii
+      translation: hasKunutInVitir
           ? 'O Allah, guidami tra coloro che hai guidato, concedimi salute tra coloro a cui hai concesso salute, prendimi sotto la Tua protezione tra coloro che proteggi, benedicimi in ciò che mi hai donato e proteggimi dal male di ciò che hai decretato. Poiché Tu solo decreti e nessuno decreta su di Te. In verità, non sarà umiliato chi hai preso come alleato, né sarà onorato chi hai preso come nemico. Tu sei Benedetto, Signor nostro, ed Eccelso! A Te sia la lode per tutto ciò che hai decretato. Ti chiedo perdono e a Te mi pento. E la pace e la benedizione di Allah siano sul nostro maestro Muhammad, sulla sua famiglia e sui suoi compagni.'
           : null,
-      audioPath: mezhep == Mezhep.shafii ? 'kunut_safii.mp3' : null,
+      audioPath: hasKunutInVitir ? 'kunut_safii.mp3' : null,
       note: mezhep == Mezhep.shafii
           ? 'Nella scuola sciafeita, recitare il Qunut dopo il ruku nell\'ultimo rakat del Vitr durante la seconda metà del Ramadan è Sunnah.'
-          : null,
+          : (mezhep == Mezhep.hanbali
+              ? 'Nella scuola hanbalita, recitare il Qunut dopo il ruku nell\'ultimo rakat del Vitr è Sunnah ogni giorno dell\'anno.'
+              : null),
       imageKey: '${gender.name}_itidal',
     ));
 
@@ -823,16 +836,19 @@ class PrayerDatabaseIt {
       imageKey: '${gender.name}_kiyam',
     ));
 
-    if (mezhep == Mezhep.shafii) {
+    if (mezhep != Mezhep.hanafi) {
+      final int firstTakbirCount = (mezhep == Mezhep.shafii) ? 7 : 6;
       steps.add(PrayerStep(
         stepNumber: stepCounter++,
-        title: 'Rakat 1 - Takbir Aggiuntivi (7 Volte)',
-        action: 'Alza le mani fino alle spalle e di\' "Allahu Akbar" 7 volte. Unisci le mani dopo ogni takbir. Recita "Subhanallahi wal-hamdulillah..." tra l\'uno e l\'altro.',
-        arabicText: 'اللهُ أَكْبَرُ (7 Volte)',
+        title: 'Rakat 1 - Takbir Aggiuntivi ($firstTakbirCount Volte)',
+        action: mezhep == Mezhep.maliki
+            ? 'Alza le mani fino alle spalle e di\' "Allahu Akbar" $firstTakbirCount volte di seguito (7 in totale con il takbir iniziale). Recita il tasbih tra l\'uno e l\'altro.'
+            : 'Alza le mani fino alle spalle e di\' "Allahu Akbar" $firstTakbirCount volte di seguito. Unisci le mani dopo ogni takbir. Recita "Subhanallahi wal-hamdulillah wa la ilaha illallahu wallahu akbar" tra l\'uno e l\'altro.',
+        arabicText: 'اللهُ أَكْبَرُ ($firstTakbirCount Volte)',
         transcription: 'Allahu Akbar',
         imageKey: '${gender.name}_tekbir',
         audioPath: 'tekbir.mp3',
-        note: 'Recitato prima di iniziare la Qira\'at nella scuola Shafi\'i.',
+        note: 'Nella scuola ${mezhep.displayName}, è Sunnah pronunciare $firstTakbirCount takbir aggiuntivi prima della Qira\'at nel primo rakat.',
       ));
     } else {
       steps.add(PrayerStep(
@@ -857,15 +873,16 @@ class PrayerDatabaseIt {
     _addStandartMovement(steps, gender, 1, ref: stepCounter);
     stepCounter += 5;
 
-    if (mezhep == Mezhep.shafii) {
+    if (mezhep != Mezhep.hanafi) {
       steps.add(PrayerStep(
         stepNumber: stepCounter++,
         title: 'Rakat 2 - Takbir Aggiuntivi (5 Volte)',
-        action: 'Recita "Allahu Akbar" 5 volte prima della Qira\'at, unendo le mani e recitando tasbih tra l\'uno e l\'altro.',
+        action: 'Recita "Allahu Akbar" 5 volte prima della Qira\'at, alzando le mani e recitando tasbih tra l\'uno e l\'altro.',
         arabicText: 'اللهُ أَكْبَرُ (5 Volte)',
         transcription: 'Allahu Akbar',
         imageKey: '${gender.name}_tekbir',
         audioPath: 'tekbir.mp3',
+        note: 'Nella scuola ${mezhep.displayName}, si pronunciano 5 takbir aggiuntivi prima della Qira\'at nel secondo rakat.',
       ));
 
       steps.add(PrayerStep(
@@ -978,42 +995,54 @@ class PrayerDatabaseIt {
     steps.add(PrayerStep(
       stepNumber: stepCounter++,
       title: '1° Takbir',
-      action: gender == Gender.male
-          ? 'Alza le mani ai lobi delle orecchie, di\' "Allahu Akbar" e uniscile sotto l\'ombelico.'
-          : 'Alza le mani al petto, di\' "Allahu Akbar" e uniscile sul petto.',
+      action: _getTekbirText(mezhep, gender),
       arabicText: 'اللهُ أَكْبَرُ',
       transcription: 'Allahu Akbar',
       imageKey: '${gender.name}_tekbir',
       audioPath: 'tekbir.mp3',
     ));
 
+    final bool cenazeReadsFatiha = (mezhep == Mezhep.shafii || mezhep == Mezhep.hanbali);
+    final bool cenazeRaisesHandsEachTakbir = (mezhep == Mezhep.shafii || mezhep == Mezhep.hanbali);
     steps.add(PrayerStep(
       stepNumber: stepCounter++,
       title: 'Recitazione del 1° Takbir',
-      action: mezhep == Mezhep.shafii
+      action: cenazeReadsFatiha
           ? 'Recita la Sura Fatiha silenziosamente.'
-          : 'Recita Subhanaka con la frase "wa galla sanauka".',
-      arabicText: mezhep == Mezhep.shafii ? 'Al-Fatiha' : 'Subhanaka (con wa galla sanauka)',
+          : (mezhep == Mezhep.maliki
+              ? 'Senza recitare Subhanaka o Fatiha, loda direttamente Allah e supplica per il defunto.'
+              : 'Recita Subhanaka con la frase "wa galla sanauka".'),
+      arabicText: cenazeReadsFatiha
+          ? 'Al-Fatiha'
+          : (mezhep == Mezhep.maliki ? 'Lode ad Allah e Dua' : 'Subhanaka (con wa galla sanauka)'),
       imageKey: '${gender.name}_kiyam',
-      note: 'La Fatiha è fard nella scuola Shafi\'i. In Hanafi, Subhanaka è la recitazione principale.',
+      note: cenazeReadsFatiha
+          ? 'Nella scuola ${mezhep.displayName}, recitare la Sura Fatiha dopo il 1° takbir nella preghiera funebre è fard.'
+          : (mezhep == Mezhep.maliki
+              ? 'Nella scuola Maliki, la Fatiha non si recita nella preghiera funebre; dopo ogni takbir si recitano lodi e suppliche.'
+              : 'Nella scuola Hanafi, dopo il 1° takbir si recita Subhanaka (con "wa galla sanauka").'),
     ));
 
     steps.add(PrayerStep(
       stepNumber: stepCounter++,
       title: '2° Takbir & Salawat',
-      action: mezhep == Mezhep.shafii
+      action: cenazeRaisesHandsEachTakbir
           ? 'Alza le mani alle spalle, prendi il 2° takbir, uniscile di nuovo e recita Allahumma Salli e Barik.'
           : 'Prendi il 2° takbir senza alzare le mani, e recita Allahumma Salli e Barik.',
       arabicText: 'Allahumma Salli & Allahumma Barik',
       imageKey: '${gender.name}_kiyam',
-      note: 'Alzare le mani in ogni takbir è sunnah nello Shafi\'i.',
+      note: cenazeRaisesHandsEachTakbir
+          ? 'Nella scuola ${mezhep.displayName}, alzare le mani alle spalle ad ogni takbir della preghiera funebre è Sunnah.'
+          : 'Nella scuola ${mezhep.displayName}, le mani si alzano solo al primo takbir e non nei successivi.',
       audioPath: 'Allahümme_Salli_Barik.mp3',
     ));
 
     steps.add(PrayerStep(
       stepNumber: stepCounter++,
       title: '3° Takbir & Dua Funebre',
-      action: 'Prendi il 3° takbir. Recita la speciale supplica funebre per il defunto.',
+      action: cenazeRaisesHandsEachTakbir
+          ? 'Alza le mani alle spalle per il 3° takbir. Recita la speciale supplica funebre per il defunto.'
+          : 'Prendi il 3° takbir senza alzare le mani. Recita la speciale supplica funebre per il defunto.',
       arabicText: 'Supplica Funebre',
       imageKey: '${gender.name}_kiyam',
       note: 'Si fanno preghiere sincere per il defunto.',
@@ -1023,9 +1052,9 @@ class PrayerDatabaseIt {
     steps.add(PrayerStep(
       stepNumber: stepCounter++,
       title: '4° Takbir',
-      action: mezhep == Mezhep.shafii
-          ? 'Prendi il 4° takbir, fai una breve pausa in piedi, poi rilascia le mani ai lati.'
-          : 'Prendi il 4° takbir e rilascia le mani ai lati immediatamente.',
+      action: cenazeRaisesHandsEachTakbir
+          ? 'Alza le mani alle spalle per il 4° takbir, fai una breve pausa in piedi, poi rilascia le mani ai lati.'
+          : 'Prendi il 4° takbir senza alzare le mani e rilascia le mani ai lati immediatamente.',
       arabicText: 'اللهُ أَكْبَرُ',
       transcription: 'Allahu Akbar',
       translation: 'Allah è il Più Grande.',
@@ -1206,7 +1235,8 @@ class PrayerDatabaseIt {
     StringBuffer transcription = StringBuffer();
     StringBuffer translation = StringBuffer();
 
-    bool readIftitah = ((rekat == 1) || (isIkindiYatsi && rekat == 3)) && mezhep != Mezhep.maliki;
+    bool readIftitah = ((rekat == 1) && mezhep != Mezhep.maliki) ||
+        (isIkindiYatsi && rekat == 3 && (mezhep == Mezhep.hanafi || mezhep == Mezhep.hanbali));
     if (readIftitah) {
       if (mezhep == Mezhep.shafii && rekat == 1) {
         arabic.writeln('[SUPPLICA DI APERTURA SHAFI\'I (VECCEHTÜ)]');
@@ -1343,16 +1373,27 @@ class PrayerDatabaseIt {
 
   static List<DuaSurah> getOturusRecitationsList(Mezhep mezhep, bool isLast) {
     final all = getDuaSurahs();
+    final DuaSurah ettehiyyatu = mezhep == Mezhep.shafii
+        ? DuaSurah(
+            audioFileName: 'ettehiyyatu_safii.mp3',
+            name: 'At-Tahiyyat (Shafi\'i)',
+            arabic: 'التَّحِيَّاتُ الْمُبَارَكَاتُ الصَّلَوَاتُ الطَّيِّبَاتُ لِلَّهِ. السَّلَامُ عَلَيْكَ أَيُّهَا النَّبِيُّ وَرَحْمَةُ اللَّهِ وَبَرَكَاتُهُ. السَّلَامُ عَلَيْنَا وَعَلَى عِبَادِ اللَّهِ الصَّالِحِينَ. أَشْهَدُ أَنْ لَا إِلَهَ إِلَّا اللَّهُ وَأَشْهَدُ أَنَّ مُحَمَّدًا رَسُولُ اللَّهِ.',
+            transcription: 'Ettehıyyâtül-mübârekâtüs-salavâtüt-tayyibâtü lillâh. Esselâmü aleyke eyyühen-nebiyyü ve rahmetullâhi ve berekâtüh. Esselâmü aleynâ ve alâ ibâdillâhis-sâlihîn. Eşhedü en lâ ilâhe illallâh ve eşhedü enne Muhammeden resûlullâh.',
+            translation: 'Tutte le parole benedette, le preghiere, gli atti di adorazione e le cose buone appartengono ad Allah. La pace, la misericordia di Allah e le Sue benedizioni siano su di te, o Profeta. La pace sia su di noi e sui servi giusti di Allah. Attesto che non c\'è divinità all\'infuori di Allah e attesto che Muhammad è il Messaggero di Allah.',
+            description: 'Supplica del Tashahhud (At-Tahiyyat) recitata durante la seduta nella preghiera secondo la scuola Shafi\'i.',
+          )
+        : all.firstWhere((element) => element.audioFileName == 'ettehiyyatu.mp3');
+
     if (isLast) {
       return [
-        all.firstWhere((element) => element.audioFileName == 'ettehiyyatu.mp3'),
+        ettehiyyatu,
         all.firstWhere((element) => element.audioFileName == 'salli.mp3'),
         all.firstWhere((element) => element.audioFileName == 'barik.mp3'),
         all.firstWhere((element) => element.audioFileName == 'rabbena.mp3'),
       ];
     } else {
       return [
-        all.firstWhere((element) => element.audioFileName == 'ettehiyyatu.mp3'),
+        ettehiyyatu,
       ];
     }
   }

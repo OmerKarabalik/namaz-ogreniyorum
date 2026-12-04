@@ -471,13 +471,21 @@ class PrayerDatabaseId {
           audioPath: 'selam_sola.mp3',
         ));
       } else if (isSecondRekatOfFour || isSecondRekatOfThree) {
+        final bool readSalliBarikInFirstSit =
+            isIkindiYatsiSunnet && mezhep == Mezhep.hanafi;
         steps.add(PrayerStep(
           stepNumber: stepCounter++,
           title: 'Duduk Tasyahud Awal',
           action: _getOturusActionText(mezhep, gender, false),
-          arabicText: 'Baca At-Tahiyyat.',
-          transcription: 'At-tahiyyatu lillahi...',
-          translation: 'Hanya doa At-Tahiyyat yang dibaca.',
+          arabicText: readSalliBarikInFirstSit
+              ? 'Baca At-Tahiyyat, Salli, dan Barik.'
+              : 'Baca At-Tahiyyat.',
+          transcription: readSalliBarikInFirstSit
+              ? 'At-tahiyyatu lillahi... Allahumma salli... Allahumma barik...'
+              : 'At-tahiyyatu lillahi...',
+          translation: readSalliBarikInFirstSit
+              ? 'Karena ini sunnah ghairu muakkad, doa Salli dan Barik juga dibaca setelah At-Tahiyyat.'
+              : 'Hanya doa At-Tahiyyat yang dibaca.',
           imageKey: '${gender.name}_oturus',
           note: _getOturusNote(mezhep, false),
         ));
@@ -718,25 +726,30 @@ class PrayerDatabaseId {
       imageKey: '${gender.name}_ruku',
     ));
 
+    final bool hasKunutInVitir = (mezhep == Mezhep.shafii || mezhep == Mezhep.hanbali);
     steps.add(PrayerStep(
       stepNumber: stepCounter++,
       title: 'Rakaat 3 - Bangkit (Qunut)',
       action: mezhep == Mezhep.shafii
           ? 'Pada separuh kedua bulan Ramadhan, setelah bangkit dari ruku\', angkat tangan dan bacalah doa Qunut.'
-          : 'Bangkit dari Ruku\'.',
-      arabicText: mezhep == Mezhep.shafii
+          : (mezhep == Mezhep.hanbali
+              ? 'Setelah bangkit dari ruku\' (setiap hari sepanjang tahun), angkat tangan dan bacalah doa Qunut.'
+              : 'Bangkit dari Ruku\' (dalam mazhab Maliki tidak ada doa Qunut dalam shalat Witir).'),
+      arabicText: hasKunutInVitir
           ? 'اللَّهُمَّ اهْدِنِي فِيمَنْ هَدَيْتَ، وَعَافِنِي فِيمَنْ عَافَيْتَ، وَتَوَلَّنِي فِيمَنْ تَوَلَّيْتَ، وَبَارِكْ لِي فِيمَا أَعْطَيْتَ، وَقِنِي شَرَّ مَا قَضَيْتَ، فَإِنَّكَ تَقْضِي وَلَا يُقْضَى عَلَيْكَ، وَإِنَّهُ لَا يَذِلُّ مَنْ وَالَيْتَ، وَلَا يَعِزُّ مَنْ عَادَيْتَ، تَبَارَكْتَ رَبَّنَا وَتَعَالَيْتَ، فَلَكَ الْحَمْدُ عَلَى مَا قَضَيْتَ، أَسْتَغْفِرُكَ وَأَتُوبُ إِلَيْكَ، وَصَلَّى اللَّهُ عَلَى سَيِّدِنَا مُحَمَّدٍ وَعَلَى آلِهِ وَصَحْبِهِ وَسَلَّمَ.'
           : null,
-      transcription: mezhep == Mezhep.shafii
+      transcription: hasKunutInVitir
           ? 'Allahummahdini fimen hedayt, wa \'afini fimen \'afayt, wa tawallani fimen tawallayt, wa barik li fima a\'tayt, wa qini sharra ma qadayt, fainnaka taqdi wa la yuqda \'alayk, wa innahu la yadhillu man walayt, wa la ya\'izzu man \'adayt, tabarakta rabbana wa ta\'alayt, falakal-hamdu \'ala ma qadayt, astaghfiruka wa atubu ilayk, wa sallallahu \'ala sayyidina Muhammadin wa \'ala alihi wa sahbihi wa sallam.'
           : null,
-      translation: mezhep == Mezhep.shafii
+      translation: hasKunutInVitir
           ? 'Ya Allah, berilah aku petunjuk sebagaimana orang yang telah Engkau beri petunjuk, berilah aku keselamatan sebagaimana orang yang telah Engkau beri keselamatan, peliharalah aku sebagaimana orang yang telah Engkau pelihara, berkahilah bagiku apa yang telah Engkau berikan, dan lindungilah aku dari keburukan apa yang telah Engkau tetapkan. Sesungguhnya Engkau yang menetapkan dan tidak ada yang menetapkan atas-Mu. Sesungguhnya tidak akan terhina orang yang Engkau cintai, dan tidak akan mulia orang yang Engkau musuhi. Maha Berkah Engkau, wahai Tuhan kami, dan Maha Tinggi Engkau. Maka bagi-Mu segala puji atas apa yang telah Engkau tetapkan. Aku memohon ampunan kepada-Mu dan bertaubat kepada-Mu. Dan semoga shalawat serta salam senantiasa tercurah kepada junjungan kami Nabi Muhammad, beserta keluarga dan para sahabatnya.'
           : null,
-      audioPath: mezhep == Mezhep.shafii ? 'kunut_safii.mp3' : null,
+      audioPath: hasKunutInVitir ? 'kunut_safii.mp3' : null,
       note: mezhep == Mezhep.shafii
           ? 'Dalam mazhab Syafi\'i, membaca doa Qunut setelah ruku\' pada rakaat terakhir shalat Witir selama separuh kedua bulan Ramadhan adalah sunnah.'
-          : null,
+          : (mezhep == Mezhep.hanbali
+              ? 'Dalam mazhab Hanbali, disunnahkan membaca doa Qunut setelah ruku\' pada rakaat terakhir shalat Witir setiap hari sepanjang tahun.'
+              : null),
       imageKey: '${gender.name}_itidal',
     ));
 
@@ -823,23 +836,26 @@ class PrayerDatabaseId {
       imageKey: '${gender.name}_kiyam',
     ));
 
-    if (mezhep == Mezhep.shafii) {
+    if (mezhep != Mezhep.hanafi) {
+      final int firstTakbirCount = (mezhep == Mezhep.shafii) ? 7 : 6;
       steps.add(PrayerStep(
         stepNumber: stepCounter++,
-        title: 'Rakaat 1 - Takbir Tambahan (7 Kali)',
-        action: 'Angkat kedua tangan sejajar bahu dan baca "Allahu Akbar" 7 kali. Bersedekap setelah setiap takbir. Baca "Subhanallahi wal-hamdulillah..." di antara takbir.',
-        arabicText: 'اللهُ أَكْبَرُ (7 Times)',
+        title: 'Rakaat 1 - Takbir Tambahan ($firstTakbirCount Kali)',
+        action: mezhep == Mezhep.maliki
+            ? 'Angkat kedua tangan sejajar bahu dan baca "Allahu Akbar" $firstTakbirCount kali berturut-turut (total 7 dengan takbiratul ihram). Baca tasbih di antara takbir.'
+            : 'Angkat kedua tangan sejajar bahu dan baca "Allahu Akbar" $firstTakbirCount kali berturut-turut. Bersedekap setelah setiap takbir. Baca "Subhanallahi wal-hamdulillah wa la ilaha illallahu wallahu akbar" di antara takbir.',
+        arabicText: 'اللهُ أَكْبَرُ ($firstTakbirCount Kali)',
         transcription: 'Allahu Akbar',
         imageKey: '${gender.name}_tekbir',
         audioPath: 'tekbir.mp3',
-        note: 'Dibaca sebelum memulai bacaan surah dalam mazhab Syafi\'i.',
+        note: 'Dalam mazhab ${mezhep.displayName}, disunnahkan membaca $firstTakbirCount takbir tambahan sebelum memulai bacaan surah pada rakaat pertama.',
       ));
     } else {
       steps.add(PrayerStep(
         stepNumber: stepCounter++,
         title: 'Rakaat 1 - Takbir Tambahan (3 Kali)',
         action: 'Angkat tangan hingga telinga dan baca "Allahu Akbar" 3 kali. Lepaskan tangan ke samping pada takbir ke-1 dan ke-2, lalu bersedekap pada takbir ke-3.',
-        arabicText: 'اللهُ أَكْبَرُ (3 Times)',
+        arabicText: 'اللهُ أَكْبَرُ (3 Kali)',
         transcription: 'Allahu Akbar',
         imageKey: '${gender.name}_tekbir',
         audioPath: 'tekbir.mp3',
@@ -857,15 +873,16 @@ class PrayerDatabaseId {
     _addStandartMovement(steps, gender, 1, ref: stepCounter);
     stepCounter += 5;
 
-    if (mezhep == Mezhep.shafii) {
+    if (mezhep != Mezhep.hanafi) {
       steps.add(PrayerStep(
         stepNumber: stepCounter++,
         title: 'Rakaat 2 - Takbir Tambahan (5 Kali)',
-        action: 'Baca "Allahu Akbar" 5 kali sebelum membaca surah, bersedekap dan membaca tasbih di antara takbir.',
-        arabicText: 'اللهُ أَكْبَرُ (5 Times)',
+        action: 'Baca "Allahu Akbar" 5 kali sebelum membaca surah, sambil mengangkat tangan dan membaca tasbih di antara takbir.',
+        arabicText: 'اللهُ أَكْبَرُ (5 Kali)',
         transcription: 'Allahu Akbar',
         imageKey: '${gender.name}_tekbir',
         audioPath: 'tekbir.mp3',
+        note: 'Dalam mazhab ${mezhep.displayName}, dibaca 5 takbir tambahan sebelum bacaan surah pada rakaat kedua.',
       ));
 
       steps.add(PrayerStep(
@@ -978,43 +995,55 @@ class PrayerDatabaseId {
     steps.add(PrayerStep(
       stepNumber: stepCounter++,
       title: 'Takbir Ke-1',
-      action: gender == Gender.male
-          ? 'Angkat tangan hingga ibu jari menyentuh cuping telinga, telapak tangan menghadap kiblat. Baca "Allahu Akbar" dan bersedekap di bawah pusar.'
-          : 'Angkat tangan sejajar dada, telapak tangan menghadap kiblat. Baca "Allahu Akbar" dan bersedekap di dada, tangan kanan di atas tangan kiri.',
+      action: _getTekbirText(mezhep, gender),
       arabicText: 'اللهُ أَكْبَرُ',
       transcription: 'Allahu Akbar',
       imageKey: '${gender.name}_tekbir',
       audioPath: 'tekbir.mp3',
     ));
 
+    final bool cenazeReadsFatiha = (mezhep == Mezhep.shafii || mezhep == Mezhep.hanbali);
+    final bool cenazeRaisesHandsEachTakbir = (mezhep == Mezhep.shafii || mezhep == Mezhep.hanbali);
     steps.add(PrayerStep(
       stepNumber: stepCounter++,
       title: 'Bacaan Takbir Ke-1',
-      action: mezhep == Mezhep.shafii
-          ? 'Baca Surah Al-Fatihah di dalam hati.'
-          : 'Baca Subhanaka dengan tambahan "wa jalla sanauka".',
-      arabicText: mezhep == Mezhep.shafii ? 'Al-Fatiha' : 'Subhanaka (with wa jalla sanauka)',
+      action: cenazeReadsFatiha
+          ? 'Baca Surah Al-Fatihah dengan pelan.'
+          : (mezhep == Mezhep.maliki
+              ? 'Tanpa membaca Subhanaka atau Al-Fatihah, langsung memuji Allah dan berdoa untuk jenazah.'
+              : 'Baca Subhanaka dengan tambahan "wa jalla sanauka".'),
+      arabicText: cenazeReadsFatiha
+          ? 'Al-Fatihah'
+          : (mezhep == Mezhep.maliki ? 'Pujian kepada Allah & Doa' : 'Subhanaka (dengan wa jalla sanauka)'),
       imageKey: '${gender.name}_kiyam',
-      note: 'Fatihah diwajibkan dalam mazhab Syafi\'i. Dalam mazhab Hanafi, bacaan utamanya adalah Subhanaka.',
+      note: cenazeReadsFatiha
+          ? 'Dalam mazhab ${mezhep.displayName}, membaca Surah Al-Fatihah setelah takbir ke-1 pada shalat jenazah hukumnya wajib.'
+          : (mezhep == Mezhep.maliki
+              ? 'Dalam mazhab Maliki, Al-Fatihah tidak dibaca pada shalat jenazah; setelah setiap takbir langsung dipanjatkan pujian dan doa.'
+              : 'Dalam mazhab Hanafi, setelah takbir ke-1 dibaca doa Subhanaka (dengan tambahan "wa jalla sanauka").'),
     ));
 
     steps.add(PrayerStep(
       stepNumber: stepCounter++,
       title: 'Takbir Ke-2 & Shalawat',
-      action: mezhep == Mezhep.shafii
+      action: cenazeRaisesHandsEachTakbir
           ? 'Angkat tangan sejajar bahu, takbir ke-2, bersedekap lagi, dan baca Allahumma Salli serta Barik.'
           : 'Lakukan takbir ke-2 tanpa mengangkat tangan, dan baca Allahumma Salli serta Barik.',
       arabicText: 'Allahumma Salli & Allahumma Barik',
       imageKey: '${gender.name}_kiyam',
-      note: 'Mengangkat tangan pada setiap takbir disunnahkan dalam mazhab Syafi\'i.',
+      note: cenazeRaisesHandsEachTakbir
+          ? 'Dalam mazhab ${mezhep.displayName}, disunnahkan mengangkat tangan sejajar bahu pada setiap takbir shalat jenazah.'
+          : 'Dalam mazhab ${mezhep.displayName}, tangan hanya diangkat pada takbir pertama, tidak pada takbir berikutnya.',
       audioPath: 'Allahümme_Salli_Barik.mp3',
     ));
 
     steps.add(PrayerStep(
       stepNumber: stepCounter++,
       title: 'Takbir Ke-3 & Doa Jenazah',
-      action: 'Lakukan takbir ke-3. Baca doa khusus untuk jenazah.',
-      arabicText: 'Funeral Supplication',
+      action: cenazeRaisesHandsEachTakbir
+          ? 'Angkat tangan sejajar bahu untuk takbir ke-3. Baca doa khusus untuk jenazah.'
+          : 'Lakukan takbir ke-3 tanpa mengangkat tangan. Baca doa khusus untuk jenazah.',
+      arabicText: 'Doa Jenazah',
       imageKey: '${gender.name}_kiyam',
       note: 'Doa yang tulus dipanjatkan untuk almarhum.',
       audioPath: gender == Gender.male ? 'Cenaze_Duası_Erkek.mp3' : 'CenazeDuası_Kadin.mp3',
@@ -1023,9 +1052,9 @@ class PrayerDatabaseId {
     steps.add(PrayerStep(
       stepNumber: stepCounter++,
       title: 'Takbir Ke-4',
-      action: mezhep == Mezhep.shafii
-          ? 'Lakukan takbir ke-4, diam sejenak, lalu lepaskan tangan ke samping.'
-          : 'Lakukan takbir ke-4 dan segera lepaskan tangan ke samping.',
+      action: cenazeRaisesHandsEachTakbir
+          ? 'Angkat tangan sejajar bahu untuk takbir ke-4, diam sejenak sambil berdiri, lalu lepaskan tangan ke samping.'
+          : 'Lakukan takbir ke-4 tanpa mengangkat tangan dan segera lepaskan tangan ke samping.',
       arabicText: 'اللهُ أَكْبَرُ',
       transcription: 'Allahu Akbar',
       translation: 'Allah Maha Besar.',
@@ -1206,7 +1235,8 @@ class PrayerDatabaseId {
     StringBuffer transcription = StringBuffer();
     StringBuffer translation = StringBuffer();
 
-    bool readIftitah = ((rekat == 1) || (isIkindiYatsi && rekat == 3)) && mezhep != Mezhep.maliki;
+    bool readIftitah = ((rekat == 1) && mezhep != Mezhep.maliki) ||
+        (isIkindiYatsi && rekat == 3 && (mezhep == Mezhep.hanafi || mezhep == Mezhep.hanbali));
     if (readIftitah) {
       if (mezhep == Mezhep.shafii && rekat == 1) {
         arabic.writeln('[DOA IFTITAH SYAFI\'I (VECCEHTU)]');
@@ -1343,16 +1373,27 @@ class PrayerDatabaseId {
 
   static List<DuaSurah> getOturusRecitationsList(Mezhep mezhep, bool isLast) {
     final all = getDuaSurahs();
+    final DuaSurah ettehiyyatu = mezhep == Mezhep.shafii
+        ? DuaSurah(
+            audioFileName: 'ettehiyyatu_safii.mp3',
+            name: 'At-Tahiyyat (Syafi\'i)',
+            arabic: 'التَّحِيَّاتُ الْمُبَارَكَاتُ الصَّلَوَاتُ الطَّيِّبَاتُ لِلَّهِ. السَّلَامُ عَلَيْكَ أَيُّهَا النَّبِيُّ وَرَحْمَةُ اللَّهِ وَبَرَكَاتُهُ. السَّلَامُ عَلَيْنَا وَعَلَى عِبَادِ اللَّهِ الصَّالِحِينَ. أَشْهَدُ أَنْ لَا إِلَهَ إِلَّا اللَّهُ وَأَشْهَدُ أَنَّ مُحَمَّدًا رَسُولُ اللَّهِ.',
+            transcription: 'Ettehıyyâtül-mübârekâtüs-salavâtüt-tayyibâtü lillâh. Esselâmü aleyke eyyühen-nebiyyü ve rahmetullâhi ve berekâtüh. Esselâmü aleynâ ve alâ ibâdillâhis-sâlihîn. Eşhedü en lâ ilâhe illallâh ve eşhedü enne Muhammeden resûlullâh.',
+            translation: 'Segala ucapan penghormatan yang penuh berkah, shalawat, dan kebaikan hanyalah milik Allah. Semoga keselamatan, rahmat Allah, dan berkah-Nya tercurah kepadamu, wahai Nabi. Semoga keselamatan juga tercurah kepada kami dan hamba-hamba Allah yang saleh. Aku bersaksi bahwa tiada tuhan selain Allah dan aku bersaksi bahwa Muhammad adalah utusan Allah.',
+            description: 'Bacaan tasyahud (At-Tahiyyat) yang dibaca saat duduk dalam shalat menurut mazhab Syafi\'i.',
+          )
+        : all.firstWhere((element) => element.audioFileName == 'ettehiyyatu.mp3');
+
     if (isLast) {
       return [
-        all.firstWhere((element) => element.audioFileName == 'ettehiyyatu.mp3'),
+        ettehiyyatu,
         all.firstWhere((element) => element.audioFileName == 'salli.mp3'),
         all.firstWhere((element) => element.audioFileName == 'barik.mp3'),
         all.firstWhere((element) => element.audioFileName == 'rabbena.mp3'),
       ];
     } else {
       return [
-        all.firstWhere((element) => element.audioFileName == 'ettehiyyatu.mp3'),
+        ettehiyyatu,
       ];
     }
   }

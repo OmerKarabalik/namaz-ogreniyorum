@@ -471,15 +471,23 @@ class PrayerDatabaseUr {
           audioPath: 'selam_sola.mp3',
         ));
       } else if (isSecondRekatOfFour || isSecondRekatOfThree) {
+        final bool readSalliBarikInFirstSit =
+            isIkindiYatsiSunnet && mezhep == Mezhep.hanafi;
         steps.add(PrayerStep(
           stepNumber: stepCounter++,
           title: 'پہلا قعدہ',
           action: _getOturusActionText(mezhep, gender, false),
-          arabicText: 'صرف التحیات پڑھیں۔',
-          transcription: 'التحیات للہ...',
-          translation: 'صرف التحیات پڑھی جاتی ہے۔',
+          arabicText: readSalliBarikInFirstSit
+              ? 'التحیات اور درود شریف (صل اور بارک) پڑھیں۔'
+              : 'صرف التحیات پڑھیں۔',
+          transcription: readSalliBarikInFirstSit
+              ? 'التحیات للہ... اللھم صل... اللھم بارک...'
+              : 'التحیات للہ...',
+          translation: readSalliBarikInFirstSit
+              ? 'سنت غیر مؤکدہ ہونے کی وجہ سے التحیات کے بعد درود شریف (صل اور بارک) بھی پڑھے جاتے ہیں۔'
+              : 'صرف التحیات پڑھی جاتی ہے۔',
           imageKey: '${gender.name}_oturus',
-          note: _getOturusNote(mezhep, false),
+          note: _getOturusNote(mezhep, false, isIkindiYatsi: isIkindiYatsiSunnet),
         ));
       }
     }
@@ -718,25 +726,30 @@ class PrayerDatabaseUr {
       imageKey: '${gender.name}_ruku',
     ));
 
+    final bool hasKunutInVitir = (mezhep == Mezhep.shafii || mezhep == Mezhep.hanbali);
     steps.add(PrayerStep(
       stepNumber: stepCounter++,
       title: 'رکعت 3 - قومہ (قنوت)',
       action: mezhep == Mezhep.shafii
           ? 'رمضان کے دوسرے نصف حصے میں، رکوع سے اٹھنے کے بعد دونوں ہاتھ اٹھائیں اور دعائے قنوت پڑھیں۔'
-          : 'رکوع سے اٹھیں۔',
-      arabicText: mezhep == Mezhep.shafii
+          : (mezhep == Mezhep.hanbali
+              ? 'رکوع سے اٹھنے کے بعد (سال کے ہر دن) دونوں ہاتھ اٹھائیں اور دعائے قنوت پڑھیں۔'
+              : 'رکوع سے اٹھیں (مالکی مسلک میں وتر کی نماز میں قنوت نہیں پڑھی جاتی)۔'),
+      arabicText: hasKunutInVitir
           ? 'اللَّهُمَّ اهْدِنِي فِيمَنْ هَدَيْتَ، وَعَافِنِي فِيمَنْ عَافَيْتَ، وَتَوَلَّنِي فِيمَنْ تَوَلَّيْتَ، وَبَارِكْ لِي فِيمَا أَعْطَيْتَ، وَقِنِي شَرَّ مَا قَضَيْتَ، فَإِنَّكَ تَقْضِي وَلَا يُقْضَى عَلَيْكَ، وَإِنَّهُ لَا يَذِلُّ مَنْ وَالَيْتَ، وَلَا يَعِزُّ مَنْ عَادَيْتَ، تَبَارَكْتَ رَبَّنَا وَتَعَالَيْتَ، فَلَكَ الْحَمْدُ عَلَى مَا قَضَيْتَ، أَسْتَغْفِرُكَ وَأَتُوبُ إِلَيْكَ، وَصَلَّى اللَّهُ عَلَى سَيِّدِنَا مُحَمَّدٍ وَعَلَى آلِهِ وَصَحْبِهِ وَسَلَّمَ.'
           : null,
-      transcription: mezhep == Mezhep.shafii
+      transcription: hasKunutInVitir
           ? 'اللّٰھُمَّ اھْدِنِیْ فِیْمَنْ ھَدَیْتَ، وَعَافِنِیْ فِیْمَنْ عَافَیْتَ، وَتَوَلَّنِیْ فِیْمَنْ تَوَلَّیْتَ، وَبَارِکْ لِیْ فِیْمَا اَعْطَیْتَ، وَقِنِیْ شَرَّ مَا قَضَیْتَ، فَاِنَّکَ تَقْضِیْ وَلَا یُقْضٰی عَلَیْکَ، وَاِنَّہٗ لَا یَذِلُّ مَنْ وَّالَیْتَ، وَلَا یَعِزُّ مَنْ عَادَیْتَ، تَبَارَکْتَ رَبَّنَا وَتَعَالَیْتَ، فَلَکَ الْحَمْدُ عَلٰی مَا قَضَیْتَ، اَسْتَغْفِرُکَ وَاَتُوْبُ اِلَیْکَ، وَصَلَّی اللہُ عَلٰی سَیِّدِنَا مُحَمَّدٍ وَّعَلٰی اٰلِہٖ وَصَحْبِہٖ وَسَلَّمَ۔'
           : null,
-      translation: mezhep == Mezhep.shafii
+      translation: hasKunutInVitir
           ? 'اے اللہ! مجھے ہدایت دے ان لوگوں کے ساتھ جنہیں تو نے ہدایت دی، اور مجھے عافیت دے ان لوگوں کے ساتھ جنہیں تو نے عافیت دی، اور میرا کارساز بن ان لوگوں کے ساتھ جن کا تو کارساز بنا، اور جو کچھ تو نے مجھے عطا کیا ہے اس میں برکت ڈال، اور مجھے اس شر سے بچا جو تو نے مقدر فرمایا ہے۔ یقیناً تو ہی فیصلہ کرتا ہے اور تیرے خلاف کوئی فیصلہ نہیں ہو سکتا۔ بے شک وہ ذلیل نہیں ہوتا جس کا تو دوست ہو، اور وہ عزت نہیں پا سکتا جس سے تیری دشمنی ہو۔ اے ہمارے رب! تو بابرکت اور بلند و برتر ہے۔ پس جو فیصلہ تو نے کیا اس پر تمام تعریفیں تیرے ہی لئے ہیں۔ میں تجھ سے بخشش مانگتا ہوں اور تیری طرف توبہ کرتا ہوں۔ اور اللہ کی رحمتیں اور سلامتی نازل ہو ہمارے آقا حضرت محمد ﷺ پر اور ان کی آل اور ان کے تمام اصحاب پر۔'
           : null,
-      audioPath: mezhep == Mezhep.shafii ? 'kunut_safii.mp3' : null,
+      audioPath: hasKunutInVitir ? 'kunut_safii.mp3' : null,
       note: mezhep == Mezhep.shafii
           ? 'شافعی مسلک میں رمضان کے آخری نصف حصے میں وتر کی آخری رکعت میں رکوع کے بعد دعائے قنوت پڑھنا سنت ہے۔'
-          : null,
+          : (mezhep == Mezhep.hanbali
+              ? 'حنبلی مسلک میں سال کے ہر دن وتر کی آخری رکعت میں رکوع کے بعد دعائے قنوت پڑھنا سنت ہے۔'
+              : null),
       imageKey: '${gender.name}_itidal',
     ));
 
@@ -823,16 +836,22 @@ class PrayerDatabaseUr {
       imageKey: '${gender.name}_kiyam',
     ));
 
-    if (mezhep == Mezhep.shafii) {
+    if (mezhep != Mezhep.hanafi) {
+      final int firstTakbirCount = (mezhep == Mezhep.shafii) ? 7 : 6;
+      final String mezhepNameUr = mezhep == Mezhep.shafii
+          ? 'شافعی'
+          : (mezhep == Mezhep.maliki ? 'مالکی' : 'حنبلی');
       steps.add(PrayerStep(
         stepNumber: stepCounter++,
-        title: 'رکعت 1 - اضافی تکبیرات (7 مرتبہ)',
-        action: 'ہاتھ کندھوں تک اٹھائیں اور 7 بار "اللہ اکبر" کہیں۔ ہر تکبیر کے بعد ہاتھ باندھ لیں۔ درمیان میں "سبحان اللہ والحمد للہ..." پڑھیں۔',
-        arabicText: 'اللهُ أَكْبَرُ (7 مرتبہ)',
+        title: 'رکعت 1 - اضافی تکبیرات ($firstTakbirCount مرتبہ)',
+        action: mezhep == Mezhep.maliki
+            ? 'ہاتھ کندھوں تک اٹھائیں اور لگاتار $firstTakbirCount بار "اللہ اکبر" کہیں (تکبیر تحریمہ سمیت کل 7 ہو جائیں گی)۔ درمیان میں تسبیح پڑھیں۔'
+            : 'ہاتھ کندھوں تک اٹھائیں اور لگاتار $firstTakbirCount بار "اللہ اکبر" کہیں۔ ہر تکبیر کے بعد ہاتھ باندھ لیں۔ درمیان میں "سبحان اللہ والحمد للہ..." پڑھیں۔',
+        arabicText: 'اللهُ أَكْبَرُ ($firstTakbirCount مرتبہ)',
         transcription: 'اللہ اکبر',
         imageKey: '${gender.name}_tekbir',
         audioPath: 'tekbir.mp3',
-        note: 'شافعی مسلک میں قراءت شروع کرنے سے پہلے پڑھی جاتی ہے۔',
+        note: '$mezhepNameUr مسلک میں عید کی نماز کی پہلی رکعت میں قراءت شروع کرنے سے پہلے $firstTakbirCount اضافی تکبیریں کہنا سنت ہے۔',
       ));
     } else {
       steps.add(PrayerStep(
@@ -857,15 +876,19 @@ class PrayerDatabaseUr {
     _addStandartMovement(steps, gender, 1, ref: stepCounter);
     stepCounter += 5;
 
-    if (mezhep == Mezhep.shafii) {
+    if (mezhep != Mezhep.hanafi) {
+      final String mezhepNameUr = mezhep == Mezhep.shafii
+          ? 'شافعی'
+          : (mezhep == Mezhep.maliki ? 'مالکی' : 'حنبلی');
       steps.add(PrayerStep(
         stepNumber: stepCounter++,
         title: 'رکعت 2 - اضافی تکبیرات (5 مرتبہ)',
-        action: 'قراءت سے پہلے 5 بار "اللہ اکبر" کہیں۔ ہاتھ باندھیں اور درمیان میں تسبیح پڑھیں۔',
+        action: 'قراءت سے پہلے ہاتھ اٹھاتے ہوئے لگاتار 5 بار "اللہ اکبر" کہیں اور درمیان میں تسبیح پڑھیں۔',
         arabicText: 'اللهُ أَكْبَرُ (5 مرتبہ)',
         transcription: 'اللہ اکبر',
         imageKey: '${gender.name}_tekbir',
         audioPath: 'tekbir.mp3',
+        note: '$mezhepNameUr مسلک میں دوسری رکعت کی قراءت سے پہلے 5 اضافی تکبیریں کہی جاتی ہیں۔',
       ));
 
       steps.add(PrayerStep(
@@ -978,42 +1001,54 @@ class PrayerDatabaseUr {
     steps.add(PrayerStep(
       stepNumber: stepCounter++,
       title: 'پہلی تکبیر',
-      action: gender == Gender.male
-          ? 'ہاتھ کانوں تک اٹھائیں، "اللہ اکبر" کہیں اور ناف کے نیچے باندھ لیں۔'
-          : 'ہاتھ سینے تک اٹھائیں، "اللہ اکبر" کہیں اور سینے پر باندھ لیں۔',
+      action: _getTekbirText(mezhep, gender),
       arabicText: 'اللهُ أَكْبَرُ',
       transcription: 'اللہ اکبر',
       imageKey: '${gender.name}_tekbir',
       audioPath: 'tekbir.mp3',
     ));
 
+    final bool cenazeReadsFatiha = (mezhep == Mezhep.shafii || mezhep == Mezhep.hanbali);
+    final bool cenazeRaisesHandsEachTakbir = (mezhep == Mezhep.shafii || mezhep == Mezhep.hanbali);
     steps.add(PrayerStep(
       stepNumber: stepCounter++,
       title: 'پہلی تکبیر کی قراءت',
-      action: mezhep == Mezhep.shafii
-          ? 'خاموشی سے سورہ فاتحہ پڑھیں۔'
-          : '"وجل ثناؤک" کے اضافے کے ساتھ سبحانک پڑھیں۔',
-      arabicText: mezhep == Mezhep.shafii ? 'الفاتحہ' : 'سبحانک (وجل ثناؤک کے ساتھ)',
+      action: cenazeReadsFatiha
+          ? 'اعوذ اور بسم اللہ پڑھ کر خاموشی سے سورہ فاتحہ پڑھیں۔'
+          : (mezhep == Mezhep.maliki
+              ? 'سبحانک یا سورہ فاتحہ پڑھے بغیر براہ راست اللہ کی حمد و ثنا اور میت کے لئے دعا کریں۔'
+              : '"وجل ثناؤک" کے اضافے کے ساتھ سبحانک پڑھیں۔'),
+      arabicText: cenazeReadsFatiha
+          ? 'الفاتحہ'
+          : (mezhep == Mezhep.maliki ? 'اللہ کی حمد اور دعا' : 'سبحانک (وجل ثناؤک کے ساتھ)'),
       imageKey: '${gender.name}_kiyam',
-      note: 'شافعی مسلک میں سورہ فاتحہ پڑھنا فرض ہے۔ حنفی مسلک میں سبحانک پڑھی جاتی ہے۔',
+      note: cenazeReadsFatiha
+          ? '${mezhep == Mezhep.shafii ? 'شافعی' : 'حنبلی'} مسلک میں نماز جنازہ کی پہلی تکبیر کے بعد سورہ فاتحہ پڑھنا فرض ہے۔'
+          : (mezhep == Mezhep.maliki
+              ? 'مالکی مسلک میں نماز جنازہ میں سورہ فاتحہ نہیں پڑھی جاتی؛ ہر تکبیر کے بعد حمد اور دعا کی جاتی ہے۔'
+              : 'حنفی مسلک میں پہلی تکبیر کے بعد ("وجل ثناؤک" کے اضافے کے ساتھ) سبحانک پڑھی جاتی ہے۔'),
     ));
 
     steps.add(PrayerStep(
       stepNumber: stepCounter++,
       title: 'دوسری تکبیر اور درود',
-      action: mezhep == Mezhep.shafii
+      action: cenazeRaisesHandsEachTakbir
           ? 'ہاتھ کندھوں تک اٹھائیں، دوسری تکبیر کہیں، دوبارہ ہاتھ باندھیں اور درود ابراہیمی پڑھیں۔'
           : 'ہاتھ اٹھائے بغیر دوسری تکبیر کہیں اور درود ابراہیمی پڑھیں۔',
       arabicText: 'اللھم صل اور اللھم بارک',
       imageKey: '${gender.name}_kiyam',
-      note: 'شافعی مسلک میں ہر تکبیر پر ہاتھ اٹھانا سنت ہے۔',
+      note: cenazeRaisesHandsEachTakbir
+          ? '${mezhep == Mezhep.shafii ? 'شافعی' : 'حنبلی'} مسلک میں نماز جنازہ کی ہر تکبیر پر ہاتھ کندھوں تک اٹھانا سنت ہے۔'
+          : '${mezhep == Mezhep.hanafi ? 'حنفی' : 'مالکی'} مسلک میں صرف پہلی تکبیر پر ہاتھ اٹھائے جاتے ہیں، باقی تکبیرات میں ہاتھ نہیں اٹھائے جاتے۔',
       audioPath: 'Allahümme_Salli_Barik.mp3',
     ));
 
     steps.add(PrayerStep(
       stepNumber: stepCounter++,
       title: 'تیسری تکبیر اور دعائے جنازہ',
-      action: 'تیسری تکبیر کہیں۔ میت کے لئے مخصوص دعائے جنازہ پڑھیں۔',
+      action: cenazeRaisesHandsEachTakbir
+          ? 'ہاتھ کندھوں تک اٹھا کر تیسری تکبیر کہیں۔ میت کے لئے مخصوص دعائے جنازہ پڑھیں۔'
+          : 'ہاتھ اٹھائے بغیر تیسری تکبیر کہیں۔ میت کے لئے مخصوص دعائے جنازہ پڑھیں۔',
       arabicText: 'دعائے جنازہ',
       imageKey: '${gender.name}_kiyam',
       note: 'میت کے لئے خلوص دل سے دعا کی جاتی ہے۔',
@@ -1023,9 +1058,9 @@ class PrayerDatabaseUr {
     steps.add(PrayerStep(
       stepNumber: stepCounter++,
       title: 'چوتھی تکبیر',
-      action: mezhep == Mezhep.shafii
-          ? 'چوتھی تکبیر کہیں، کھڑے ہو کر تھوڑا توقف کریں، پھر ہاتھ اطراف میں چھوڑ دیں۔'
-          : 'چوتھی تکبیر کہیں اور فوراً ہاتھ اطراف میں چھوڑ دیں۔',
+      action: cenazeRaisesHandsEachTakbir
+          ? 'ہاتھ کندھوں تک اٹھا کر چوتھی تکبیر کہیں، کھڑے ہو کر تھوڑا توقف کریں، پھر ہاتھ اطراف میں چھوڑ دیں۔'
+          : 'ہاتھ اٹھائے بغیر چوتھی تکبیر کہیں اور فوراً ہاتھ اطراف میں چھوڑ دیں۔',
       arabicText: 'اللهُ أَكْبَرُ',
       transcription: 'اللہ اکبر',
       translation: 'اللہ سب سے بڑا ہے۔',
@@ -1206,7 +1241,8 @@ class PrayerDatabaseUr {
     StringBuffer transcription = StringBuffer();
     StringBuffer translation = StringBuffer();
 
-    bool readIftitah = ((rekat == 1) || (isIkindiYatsi && rekat == 3)) && mezhep != Mezhep.maliki;
+    bool readIftitah = ((rekat == 1) && mezhep != Mezhep.maliki) ||
+        (isIkindiYatsi && rekat == 3 && (mezhep == Mezhep.hanafi || mezhep == Mezhep.hanbali));
     if (readIftitah) {
       if (mezhep == Mezhep.shafii && rekat == 1) {
         arabic.writeln('[شافعی دعائے ثناء (وجہت)]');
@@ -1294,9 +1330,12 @@ class PrayerDatabaseUr {
     }
   }
 
-  static String _getOturusNote(Mezhep mezhep, bool isLast) {
+  static String _getOturusNote(Mezhep mezhep, bool isLast, {bool isIkindiYatsi = false}) {
     if (isLast) {
       return 'آخری قعدے میں تشہد (التحیات)، درود شریف (صل اور بارک) اور ربنا کی دعائیں پڑھیں۔';
+    }
+    if (mezhep == Mezhep.hanafi && isIkindiYatsi) {
+      return 'حنفی مسلک میں عصر اور عشاء کی پہلی سنتوں کے پہلے قعدے میں التحیات کے ساتھ درود شریف (صل اور بارک) بھی پڑھے جاتے ہیں۔';
     }
     return 'پہلے قعدے میں صرف تشہد (التحیات) کی دعا پڑھیں۔';
   }
@@ -1343,16 +1382,27 @@ class PrayerDatabaseUr {
 
   static List<DuaSurah> getOturusRecitationsList(Mezhep mezhep, bool isLast) {
     final all = getDuaSurahs();
+    final DuaSurah ettehiyyatu = mezhep == Mezhep.shafii
+        ? DuaSurah(
+            audioFileName: 'ettehiyyatu_safii.mp3',
+            name: 'التحیات (شافعی)',
+            arabic: 'التَّحِيَّاتُ الْمُبَارَكَاتُ الصَّلَوَاتُ الطَّيِّبَاتُ لِلَّهِ. السَّلَامُ عَلَيْكَ أَيُّهَا النَّبِيُّ وَرَحْمَةُ اللَّهِ وَبَرَكَاتُهُ. السَّلَامُ عَلَيْنَا وَعَلَى عِبَادِ اللَّهِ الصَّالِحِينَ. أَشْهَدُ أَنْ لَا إِلَهَ إِلَّا اللَّهُ وَأَشْهَدُ أَنَّ مُحَمَّدًا رَسُولُ اللَّهِ.',
+            transcription: 'Ettehıyyâtül-mübârekâtüs-salavâtüt-tayyibâtü lillâh. Esselâmü aleyke eyyühen-nebiyyü ve rahmetullâhi ve berekâtüh. Esselâmü aleynâ ve alâ ibâdillâhis-sâlihîn. Eşhedü en lâ ilâhe illallâh ve eşhedü enne Muhammeden resûlullâh.',
+            translation: 'تمام بابرکت کلمات، نمازیں اور پاکیزہ اعمال اللہ ہی کے لئے ہیں۔ اے نبی! آپ پر اللہ کی سلامتی، رحمت اور برکتیں ہوں۔ ہم پر اور اللہ کے نیک بندوں پر سلامتی ہو۔ میں گواہی دیتا ہوں کہ اللہ کے سوا کوئی معبود نہیں اور میں گواہی دیتا ہوں کہ محمد ﷺ اللہ کے رسول ہیں۔',
+            description: 'شافعی مسلک میں نماز کے قعدوں میں پڑھی جانے والی تشہد (التحیات) کی دعا۔',
+          )
+        : all.firstWhere((element) => element.audioFileName == 'ettehiyyatu.mp3');
+
     if (isLast) {
       return [
-        all.firstWhere((element) => element.audioFileName == 'ettehiyyatu.mp3'),
+        ettehiyyatu,
         all.firstWhere((element) => element.audioFileName == 'salli.mp3'),
         all.firstWhere((element) => element.audioFileName == 'barik.mp3'),
         all.firstWhere((element) => element.audioFileName == 'rabbena.mp3'),
       ];
     } else {
       return [
-        all.firstWhere((element) => element.audioFileName == 'ettehiyyatu.mp3'),
+        ettehiyyatu,
       ];
     }
   }
