@@ -1,4 +1,4 @@
-﻿import '../models/prayer_models.dart';
+import '../models/prayer_models.dart';
 
 class PrayerDatabaseFr {
   // --- SOURATES ET INVOCATIONS ---
@@ -392,7 +392,7 @@ class PrayerDatabaseFr {
           arabicText: 'اللَّهُمَّ اهْدِنِي فِيمَنْ هَدَيْتَ، وَعَافِنِي فِيمَنْ عَافَيْتَ، وَتَوَلَّنِي فِيمَنْ تَوَلَّيْتَ، وَبَارِكْ لِي فِيمَا أَعْطَيْتَ، وَقِنِي شَرَّ مَا قَضَيْتَ، فَإِنَّكَ تَقْضِي وَلَا يُقْضَى عَلَيْكَ، وَإِنَّهُ لَا يَذِلُّ مَنْ وَالَيْتَ، وَلَا يَعِزُّ مَنْ عَادَيْتَ، تَبَارَكْتَ رَبَّنَا وَتَعَالَيْتَ، فَلَكَ الْحَمْدُ عَلَى مَا قَضَيْتَ، أَسْتَغْفِرُكَ وَأَتُوبُ إِلَيْكَ، وَصَلَّى اللَّهُ عَلَى سَيِّدِنَا مُحَمَّدٍ وَعَلَى آلِهِ وَصَحْبِهِ وَسَلَّمَ.',
           transcription: 'Allahummahdini fiman hadayt, wa \'afini fiman \'afayt, wa tawallani fiman tawallayt, wa barik li fima a\'tayt, wa qini sharra ma qadayt, fa\'innaka taqdi wa la yuqda \'alayk, wa innahu la yazillu man walayt, wa la ya\'izzu man \'adayt, tabarakta rabbana wa ta\'alayt, falakal-hamdu \'ala ma qadayt, astaghfiruka wa atubu ilayk, wa sallallahu \'ala sayyidina Muhammadin wa \'ala alihi wa sahbihi wa sallam.',
           translation: 'Ô Allah, guide-moi parmi ceux que Tu as guidés. Accorde-moi le salut parmi ceux à qui Tu l\'as accordé. Prends-moi sous Ta protection parmi ceux que Tu as protégés. Bénis pour moi ce que Tu m\'as donné. Préserve-moi du mal de ce que Tu as décrété, car c\'est Toi qui décrètes et nul ne décrète sur Toi. Certes, celui à qui Tu accordes Ton alliance ne sera jamais humilié, et celui à qui Tu t\'opposes ne sera jamais honoré. Béni sois-Tu, ô notre Seigneur, et exalté. À Toi la louange pour ce que Tu as décrété. Je Te demande pardon et je me repens à Toi. Que la paix et les bénédictions d\'Allah soient sur notre maître Muhammad, sa famille et ses compagnons.',
-          imageKey: '${gender.name}_itidal',
+          imageKey: '${gender.name}_itidal_dua',
           audioPath: 'kunut_safii.mp3',
           note: 'Dans l\'école chaféite, réciter le Qounout après le ruku dans la 2e rakat du Fajr est une sunna appuyée (ab\'ad sunnah).',
         ));
@@ -752,7 +752,7 @@ class PrayerDatabaseFr {
           : (mezhep == Mezhep.hanbali
               ? 'Dans l\'école hanbalite, réciter le Qounout après le ruku dans la dernière rakat du Witr tous les jours de l\'année est une sunna.'
               : null),
-      imageKey: '${gender.name}_itidal',
+      imageKey: hasKunutInVitir ? '${gender.name}_itidal_dua' : '${gender.name}_itidal',
     ));
 
     steps.add(PrayerStep(

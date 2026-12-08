@@ -1,4 +1,4 @@
-﻿import '../models/prayer_models.dart';
+import '../models/prayer_models.dart';
 
 class PrayerDatabaseIt {
   // --- SURAHS AND PRAYERS ---
@@ -392,7 +392,7 @@ class PrayerDatabaseIt {
           arabicText: 'اللَّهُمَّ اهْدِنِي فِيمَنْ هَدَيْتَ، وَعَافِنِي فِيمَنْ عَافَيْتَ، وَتَوَلَّنِي فِيمَنْ تَوَلَّيْتَ، وَبَارِكْ لِي فِيمَا أَعْطَيْتَ، وَقِنِي شَرَّ مَا قَضَيْتَ، فَإِنَّكَ تَقْضِي وَلَا يُقْضَى عَلَيْكَ، وَإِنَّهُ لَا يَذِلُّ مَنْ وَالَيْتَ، وَلَا يَعِزُّ مَنْ عَادَيْتَ، تَبَارَكْتَ رَبَّنَا وَتَعَالَيْتَ، فَلَكَ الْحَمْدُ عَلَى مَا قَضَيْتَ، أَسْتَغْفِرُكَ وَأَتُوبُ إِلَيْكَ، وَصَلَّى اللَّهُ عَلَى سَيِّدِنَا مُحَمَّدٍ وَعَلَى آلِهِ وَصَحْبِهِ وَسَلَّمَ.',
           transcription: 'Allahummahdini fiman hadayt, wa \'afini fiman \'afayt, wa tawallani fiman tawallayt, wa barik li fima a\'tayt, wa qini sharra ma qadayt, fa-innaka taqdi wa la yuqda \'alayk, wa innahu la yadhillu man walayt, wa la ya\'izzu man \'adayt, tabarakta rabbana wa ta\'alayt, falakal-hamdu \'ala ma qadayt, astaghfiruka wa atubu ilayk, wa sallallahu \'ala sayyidina Muhammadin wa \'ala alihi wa sahbihi wa sallam.',
           translation: 'O Allah, guidami tra coloro che hai guidato, concedimi salute tra coloro a cui hai concesso salute, prendimi sotto la Tua protezione tra coloro che proteggi, benedicimi in ciò che mi hai donato e proteggimi dal male di ciò che hai decretato. Poiché Tu solo decreti e nessuno decreta su di Te. In verità, non sarà umiliato chi hai preso come alleato, né sarà onorato chi hai preso come nemico. Tu sei Benedetto, Signor nostro, ed Eccelso! A Te sia la lode per tutto ciò che hai decretato. Ti chiedo perdono e a Te mi pento. E la pace e la benedizione di Allah siano sul nostro maestro Muhammad, sulla sua famiglia e sui suoi compagni.',
-          imageKey: '${gender.name}_itidal',
+          imageKey: '${gender.name}_itidal_dua',
           audioPath: 'kunut_safii.mp3',
           note: 'Nella scuola sciafeita, recitare il Qunut dopo essersi alzati dal ruku nel 2° rakat della preghiera dell\'alba (Fajr) è una sunnah confermata (ab\'ad sunnah).',
         ));
@@ -750,7 +750,7 @@ class PrayerDatabaseIt {
           : (mezhep == Mezhep.hanbali
               ? 'Nella scuola hanbalita, recitare il Qunut dopo il ruku nell\'ultimo rakat del Vitr è Sunnah ogni giorno dell\'anno.'
               : null),
-      imageKey: '${gender.name}_itidal',
+      imageKey: hasKunutInVitir ? '${gender.name}_itidal_dua' : '${gender.name}_itidal',
     ));
 
     steps.add(PrayerStep(

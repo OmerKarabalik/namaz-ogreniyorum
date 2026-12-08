@@ -1,4 +1,4 @@
-﻿import '../models/prayer_models.dart';
+import '../models/prayer_models.dart';
 
 class PrayerDatabaseId {
   // --- SURAHS AND PRAYERS ---
@@ -392,7 +392,7 @@ class PrayerDatabaseId {
           arabicText: 'اللَّهُمَّ اهْدِنِي فِيمَنْ هَدَيْتَ، وَعَافِنِي فِيمَنْ عَافَيْتَ، وَتَوَلَّنِي فِيمَنْ تَوَلَّيْتَ، وَبَارِكْ لِي فِيمَا أَعْطَيْتَ، وَقِنِي شَرَّ مَا قَضَيْتَ، فَإِنَّكَ تَقْضِي وَلَا يُقْضَى عَلَيْكَ، وَإِنَّهُ لَا يَذِلُّ مَنْ وَالَيْتَ، وَلَا يَعِزُّ مَنْ عَادَيْتَ، تَبَارَكْتَ رَبَّنَا وَتَعَالَيْتَ، فَلَكَ الْحَمْدُ عَلَى مَا قَضَيْتَ، أَسْتَغْفِرُكَ وَأَتُوبُ إِلَيْكَ، وَصَلَّى اللَّهُ عَلَى سَيِّدِنَا مُحَمَّدٍ وَعَلَى آلِهِ وَصَحْبِهِ وَسَلَّمَ.',
           transcription: 'Allahummahdini fimen hedayt, wa \'afini fimen \'afayt, wa tawallani fimen tawallayt, wa barik li fima a\'tayt, wa qini sharra ma qadayt, fainnaka taqdi wa la yuqda \'alayk, wa innahu la yadhillu man walayt, wa la ya\'izzu man \'adayt, tabarakta rabbana wa ta\'alayt, falakal-hamdu \'ala ma qadayt, astaghfiruka wa atubu ilayk, wa sallallahu \'ala sayyidina Muhammadin wa \'ala alihi wa sahbihi wa sallam.',
           translation: 'Ya Allah, berilah aku petunjuk sebagaimana orang yang telah Engkau beri petunjuk, berilah aku keselamatan sebagaimana orang yang telah Engkau beri keselamatan, peliharalah aku sebagaimana orang yang telah Engkau pelihara, berkahilah bagiku apa yang telah Engkau berikan, dan lindungilah aku dari keburukan apa yang telah Engkau tetapkan. Sesungguhnya Engkau yang menetapkan dan tidak ada yang menetapkan atas-Mu. Sesungguhnya tidak akan terhina orang yang Engkau cintai, dan tidak akan mulia orang yang Engkau musuhi. Maha Berkah Engkau, wahai Tuhan kami, dan Maha Tinggi Engkau. Maka bagi-Mu segala puji atas apa yang telah Engkau tetapkan. Aku memohon ampunan kepada-Mu dan bertaubat kepada-Mu. Dan semoga shalawat serta salam senantiasa tercurah kepada junjungan kami Nabi Muhammad, beserta keluarga dan para sahabatnya.',
-          imageKey: '${gender.name}_itidal',
+          imageKey: '${gender.name}_itidal_dua',
           audioPath: 'kunut_safii.mp3',
           note: 'Dalam mazhab Syafi\'i, membaca doa Qunut setelah bangkit dari ruku\' pada rakaat ke-2 shalat Subuh adalah sunnah ab\'adh (sangat dianjurkan).',
         ));
@@ -750,7 +750,7 @@ class PrayerDatabaseId {
           : (mezhep == Mezhep.hanbali
               ? 'Dalam mazhab Hanbali, disunnahkan membaca doa Qunut setelah ruku\' pada rakaat terakhir shalat Witir setiap hari sepanjang tahun.'
               : null),
-      imageKey: '${gender.name}_itidal',
+      imageKey: hasKunutInVitir ? '${gender.name}_itidal_dua' : '${gender.name}_itidal',
     ));
 
     steps.add(PrayerStep(

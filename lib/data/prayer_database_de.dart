@@ -1,4 +1,4 @@
-﻿import '../models/prayer_models.dart';
+import '../models/prayer_models.dart';
 
 class PrayerDatabaseDe {
   // --- SUREN UND BITTGEBETE ---
@@ -392,7 +392,7 @@ class PrayerDatabaseDe {
           arabicText: 'اللَّهُمَّ اهْدِنِي فِيمَنْ هَدَيْتَ، وَعَافِنِي فِيمَنْ عَافَيْتَ، وَتَوَلَّنِي فِيمَنْ تَوَلَّيْتَ، وَبَارِكْ لِي فِيمَا أَعْطَيْتَ، وَقِنِي شَرَّ مَا قَضَيْتَ، فَإِنَّكَ تَقْضِي وَلَا يُقْضَى عَلَيْكَ، وَإِنَّهُ لَا يَذِلُّ مَنْ وَالَيْتَ، وَلَا يَعِزُّ مَنْ عَادَيْتَ، تَبَارَكْتَ رَبَّنَا وَتَعَالَيْتَ، فَلَكَ الْحَمْدُ عَلَى مَا قَضَيْتَ، أَسْتَغْفِرُكَ وَأَتُوبُ إِلَيْكَ، وَصَلَّى اللَّهُ عَلَى سَيِّدِنَا مُحَمَّدٍ وَعَلَى آلِهِ وَصَحْبِهِ وَسَلَّمَ.',
           transcription: 'Allahummahdini fiman hadayt, wa \'afini fiman \'afayt, wa tawallani fiman tawallayt, wa barik li fima a\'tayt, wa qini sharra ma qadayt, fa\'innaka taqdi wa la yuqda \'alayk, wa innahu la yazillu man walayt, wa la ya\'izzu man \'adayt, tabarakta rabbana wa ta\'alayt, falakal-hamdu \'ala ma qadayt, astaghfiruka wa atubu ilayk, wa sallallahu \'ala sayyidina Muhammadin wa \'ala alihi wa sahbihi wa sallam.',
           translation: 'O Allah, leite mich recht unter denen, die Du rechtgeleitet hast. Schenke mir Wohlbefinden unter denen, denen Du Wohlbefinden geschenkt hast. Nimm mich als Freund unter denen, die Du als Freunde genommen hast. Segne mir das, was Du mir gegeben hast. Bewahre mich vor dem Übel dessen, was Du bestimmt hast, denn gewiss bestimmst Du und niemand bestimmt über Dich. Wahrlich, wer Dein Freund ist, wird niemals erniedrigt, und wer Dein Feind ist, wird niemals geehrt. Segensreich bist Du, unser Herr, und Erhaben. Alles Lob gebührt Dir für das, was Du bestimmt hast. Ich bitte Dich um Vergebung und bereue vor Dir. Der Segen und Friede Allahs seien auf unserem Propheten Muhammad, seiner Familie und seinen Gefährten.',
-          imageKey: '${gender.name}_itidal',
+          imageKey: '${gender.name}_itidal_dua',
           audioPath: 'kunut_safii.mp3',
           note: 'In der Schafi\'i-Rechtsschule ist das Rezitieren des Qunut nach dem Ruku in der 2. Raka des Morgengebets (Fajr) eine bekräftigte Sunnah (Ab\'ad Sunnah).',
         ));
@@ -750,7 +750,7 @@ class PrayerDatabaseDe {
           : (mezhep == Mezhep.hanbali
               ? 'In der Hanbali-Rechtsschule ist es an jedem Tag des Jahres Sunnah, nach dem Rukû in der letzten Raka des Vitr das Qunut-Bittgebet zu rezitieren.'
               : null),
-      imageKey: '${gender.name}_itidal',
+      imageKey: hasKunutInVitir ? '${gender.name}_itidal_dua' : '${gender.name}_itidal',
     ));
 
     steps.add(PrayerStep(

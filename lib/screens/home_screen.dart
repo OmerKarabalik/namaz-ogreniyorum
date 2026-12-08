@@ -11,6 +11,7 @@ import 'abdest_screen.dart';
 import 'library_screen.dart';
 import 'namaz_meaning_screen.dart';
 import 'namaz_conditions_screen.dart';
+import 'invalidators_screen.dart';
 import 'zikirmatik_screen.dart';
 import 'dart:async';
 import 'package:adhan/adhan.dart';
@@ -398,7 +399,43 @@ class _HomeScreenState extends State<HomeScreen> {
             ),
           ),
         ),
-        const SizedBox(height: 40),
+        const SizedBox(height: 12),
+        Center(
+          child: InkWell(
+            onTap: () => InvalidatorsScreen.showWhyFourMezhepSheet(context, isDark, provider.languageCode),
+            borderRadius: BorderRadius.circular(20),
+            child: Container(
+              padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 7),
+              decoration: BoxDecoration(
+                color: isDark ? Colors.white10 : const Color(0xFFF6EFDA),
+                borderRadius: BorderRadius.circular(20),
+                border: Border.all(
+                  color: AppColors.emeraldGreen.withValues(alpha: 0.35),
+                ),
+              ),
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Icon(
+                    Icons.help_outline_rounded,
+                    size: 16,
+                    color: isDark ? AppColors.premiumGold : AppColors.emeraldGreen,
+                  ),
+                  const SizedBox(width: 6),
+                  Text(
+                    InvalidatorsScreen.getWhyFourMezhepLabel(provider.languageCode),
+                    style: TextStyle(
+                      fontSize: 12.5,
+                      fontWeight: FontWeight.w600,
+                      color: isDark ? AppColors.premiumGold : AppColors.darkEmerald,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ),
+        const SizedBox(height: 26),
         Padding(
           padding: const EdgeInsets.symmetric(horizontal: 24),
           child: Column(
@@ -729,6 +766,10 @@ class _HomeScreenState extends State<HomeScreen> {
                   ),
                 ],
               ),
+              const SizedBox(height: 12),
+
+              // Featured Card: Abdest ve Namazı Bozan Durumlar
+              _buildInvalidatorsBannerCard(context, provider.languageCode, isDark),
               const SizedBox(height: 8),
 
               // Visual Scroll Down Indicator / Cue
@@ -2912,7 +2953,62 @@ class _HomeScreenState extends State<HomeScreen> {
                     color: isDark ? AppColors.premiumGold : AppColors.darkEmerald,
                   ),
                 ),
-                const SizedBox(height: 16),
+                const SizedBox(height: 14),
+                Container(
+                  padding: const EdgeInsets.all(14),
+                  margin: const EdgeInsets.only(bottom: 14),
+                  decoration: BoxDecoration(
+                    color: isDark ? AppColors.darkBg : const Color(0xFFF4F8F5),
+                    borderRadius: BorderRadius.circular(14),
+                    border: Border.all(color: AppColors.premiumGold.withValues(alpha: 0.35)),
+                  ),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        lang == 'tr' ? 'İslam\'da Neden Dört Mezhep Vardır?' :
+                        lang == 'de' ? 'Warum gibt es vier Rechtsschulen im Islam?' :
+                        lang == 'fr' ? 'Pourquoi y a-t-il quatre écoles en Islam ?' :
+                        lang == 'es' ? '¿Por qué hay cuatro escuelas en el Islam?' :
+                        lang == 'id' ? 'Mengapa Ada Empat Mazhab dalam Islam?' :
+                        lang == 'ru' ? 'Почему в исламе четыре мазхаба?' :
+                        lang == 'it' ? 'Perché ci sono quattro scuole nell\'Islam?' :
+                        lang == 'ur' ? 'اسلام میں چار فقہی مذاہب کیوں ہیں؟' :
+                        'Why Are There Four Schools in Islam?',
+                        style: TextStyle(
+                          fontWeight: FontWeight.bold,
+                          fontSize: 14.5,
+                          color: isDark ? AppColors.premiumGold : AppColors.darkEmerald,
+                        ),
+                      ),
+                      const SizedBox(height: 6),
+                      Text(
+                        lang == 'tr'
+                            ? 'İslam birdir, Kur\'an birdir, Peygamber birdir. Mezhepler ayrı dinler değil, Kur\'an ve sünneti anlamak ve uygulamak için âlimlerin oluşturduğu ilmî yollardır. Farklılıklar inanç esaslarında değil, ibadet ve muamelat gibi uygulamaların ayrıntılarındadır. Hepimiz aynı Allah\'a iman eder ve aynı kıbleye yöneliriz.'
+                            : lang == 'de'
+                            ? 'Der Islam, der Koran und der Prophet sind eins. Madhhabs sind keine verschiedenen Religionen, sondern wissenschaftliche Wege, Koran und Sunna zu verstehen. Alle basieren auf denselben Quellen und beten zur selben Qibla.'
+                            : lang == 'fr'
+                            ? 'L\'Islam, le Coran et le Prophète sont un. Les écoles juridiques ne sont pas des religions séparées, mais des voies savantes pour comprendre le Coran et la Sunna. Tous prient vers la même Qibla.'
+                            : lang == 'es'
+                            ? 'El Islam, el Corán y el Profeta son uno. Las escuelas jurídicas no son religiones separadas, sino métodos académicos para entender el Corán y la Sunna. Todos oran hacia la misma Qibla.'
+                            : lang == 'id'
+                            ? 'Islam itu satu, Al-Qur\'an itu satu, Nabi itu satu. Mazhab bukanlah agama yang berbeda, melainkan jalan keilmuan untuk memahami Al-Qur\'an dan Sunnah. Semua menghadap kiblat yang sama.'
+                            : lang == 'ru'
+                            ? 'Ислам, Коран и Пророк едины. Мазхабы — это не разные религии, а научные пути понимания Корана и Сунны. Все мусульмане обращаются к одной Кибле.'
+                            : lang == 'it'
+                            ? 'L\'Islam, il Corano e il Profeta sono uno. Le scuole non sono religioni diverse, ma vie scientifiche per comprendere Corano e Sunna. Tutti pregano verso la stessa Qibla.'
+                            : lang == 'ur'
+                            ? 'اسلام، قرآن اور نبی ﷺ ایک ہیں۔ مذاہب الگ الگ دین نہیں بلکہ قرآن و سنت کو سمجھنے کے علمی راستے ہیں۔ ہم سب ایک اللہ پر ایمان رکھتے ہیں اور ایک ہی قبلے کی طرف رخ کرتے ہیں۔'
+                            : 'Islam is one, the Quran is one, and the Prophet is one. Schools of jurisprudence are not separate religions, but scholarly paths for understanding the Quran and Sunnah. All Muslims share the same faith and face the same Qiblah.',
+                        style: TextStyle(
+                          fontSize: 13,
+                          height: 1.45,
+                          color: isDark ? Colors.white70 : Colors.black87,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
                 _buildMezhepDetailItem(
                   title: hanafiTitle,
                   description: hanafiDesc,
@@ -2956,6 +3052,137 @@ class _HomeScreenState extends State<HomeScreen> {
           ), // end SingleChildScrollView
         );
       },
+    );
+  }
+
+  Widget _buildInvalidatorsBannerCard(BuildContext context, String lang, bool isDark) {
+    final String title = lang == 'tr' ? 'Abdest ve Namazı Bozan Durumlar' :
+                         lang == 'de' ? 'Was Wudu & Gebet ungültig macht' :
+                         lang == 'fr' ? 'Annulatifs des Ablutions et Prière' :
+                         lang == 'es' ? 'Qué Anula el Wudu y la Oración' :
+                         lang == 'id' ? 'Pembatal Wudhu & Shalat' :
+                         lang == 'ru' ? 'Нарушающее омовение и намаз' :
+                         lang == 'it' ? 'Cosa Annulla Wudu e Preghiera' :
+                         lang == 'ur' ? 'وضو اور نماز توڑنے والی چیزیں' :
+                         'What Breaks Wudu & Prayer';
+
+    final String subtitle = lang == 'tr' ? 'Abdesti ve namazı bozan haller hakkında bilgi alın.' :
+                            lang == 'de' ? 'Infos zu den Ungültigkeitsgründen von Wudu & Gebet.' :
+                            lang == 'fr' ? 'Tout savoir sur les annulatifs du wudu et de la prière.' :
+                            lang == 'es' ? 'Infórmese sobre lo que anula el wudu y la oración.' :
+                            lang == 'id' ? 'Pelajari hal-hal yang membatalkan wudhu dan shalat.' :
+                            lang == 'ru' ? 'Узнайте, что нарушает омовение и намаз.' :
+                            lang == 'it' ? 'Scopri cosa annulla il wudu e la preghiera.' :
+                            lang == 'ur' ? 'وضو اور نماز توڑنے والی صورتوں کے بارے میں جانیں۔' :
+                            'Learn what invalidates wudu and prayer.';
+
+    return InkWell(
+      onTap: () {
+        Navigator.push(
+          context,
+          MaterialPageRoute(builder: (context) => const InvalidatorsScreen()),
+        ).then((_) => AdService.showInterstitialAd());
+      },
+      borderRadius: BorderRadius.circular(18),
+      child: Container(
+        constraints: const BoxConstraints(minHeight: 96),
+        clipBehavior: Clip.antiAlias,
+        decoration: BoxDecoration(
+          gradient: isDark
+              ? null
+              : const LinearGradient(
+                  colors: [Color(0xFFFCF7E6), Color(0xFFF6EED5)],
+                  begin: Alignment.centerLeft,
+                  end: Alignment.centerRight,
+                ),
+          color: isDark ? AppColors.darkSurface : null,
+          borderRadius: BorderRadius.circular(18),
+          border: Border.all(
+            color: isDark ? AppColors.premiumGold.withValues(alpha: 0.4) : AppColors.emeraldGreen.withValues(alpha: 0.65),
+            width: 1.2,
+          ),
+          boxShadow: isDark
+              ? null
+              : [
+                  BoxShadow(
+                    color: AppColors.emeraldGreen.withValues(alpha: 0.08),
+                    blurRadius: 10,
+                    offset: const Offset(0, 4),
+                  ),
+                ],
+        ),
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 16),
+          child: Row(
+            children: [
+              Container(
+                width: 60,
+                height: 60,
+                decoration: BoxDecoration(
+                  shape: BoxShape.circle,
+                  color: isDark ? AppColors.darkBg : const Color(0xFFFAF4DF),
+                  border: Border.all(
+                    color: AppColors.champagneGold.withValues(alpha: 0.35),
+                    width: 1,
+                  ),
+                ),
+                child: ClipOval(
+                  child: Image.asset(
+                    'assets/images/abdest_namaz_bozan.png',
+                    fit: BoxFit.cover,
+                  ),
+                ),
+              ),
+              const SizedBox(width: 12),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    FittedBox(
+                      fit: BoxFit.scaleDown,
+                      alignment: Alignment.centerLeft,
+                      child: Text(
+                        title,
+                        maxLines: 1,
+                        style: TextStyle(
+                          fontSize: 15,
+                          fontWeight: FontWeight.bold,
+                          color: isDark ? Colors.white : AppColors.darkEmerald,
+                        ),
+                      ),
+                    ),
+                    const SizedBox(height: 3),
+                    Text(
+                      subtitle,
+                      maxLines: 3,
+                      overflow: TextOverflow.ellipsis,
+                      style: TextStyle(
+                        fontSize: 11.2,
+                        height: 1.25,
+                        color: isDark ? Colors.white70 : Colors.black87.withValues(alpha: 0.72),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              const SizedBox(width: 8),
+              Container(
+                width: 28,
+                height: 28,
+                decoration: const BoxDecoration(
+                  color: AppColors.darkEmerald,
+                  shape: BoxShape.circle,
+                ),
+                child: const Icon(
+                  Icons.chevron_right_rounded,
+                  color: Colors.white,
+                  size: 18,
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
     );
   }
 

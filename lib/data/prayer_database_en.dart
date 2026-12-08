@@ -1,4 +1,4 @@
-﻿import '../models/prayer_models.dart';
+import '../models/prayer_models.dart';
 
 class PrayerDatabaseEn {
   // --- SURAHS AND PRAYERS ---
@@ -392,7 +392,7 @@ class PrayerDatabaseEn {
           arabicText: 'اللَّهُمَّ اهْدِنِي فِيمَنْ هَدَيْتَ، وَعَافِنِي فِيمَنْ عَافَيْتَ، وَتَوَلَّنِي فِيمَنْ تَوَلَّيْتَ، وَبَارِكْ لِي فِيمَا أَعْطَيْتَ، وَقِنِي شَرَّ مَا قَضَيْتَ، فَإِنَّكَ تَقْضِي وَلَا يُقْضَى عَلَيْكَ، وَإِنَّهُ لَا يَذِلُّ مَنْ وَالَيْتَ، وَلَا يَعِزُّ مَنْ عَادَيْتَ، تَبَارَكْتَ رَبَّنَا وَتَعَالَيْتَ، فَلَكَ الْحَمْدُ عَلَى مَا قَضَيْتَ، أَسْتَغْفِرُكَ وَأَتُوبُ إِلَيْكَ، وَصَلَّى اللَّهُ عَلَى سَيِّدِنَا مُحَمَّدٍ وَعَلَى آلِهِ وَصَحْبِهِ وَسَلَّمَ.',
           transcription: 'Allahummahdini fiman hadayt, wa \'afini fiman \'afayt, wa tawallani fiman tawallayt, wa barik li fima a\'tayt, wa qini sharra ma qadayt, fa\'innaka taqdi wa la yuqda \'alayk, wa innahu la yazillu man walayt, wa la ya\'izzu man \'adayt, tabarakta rabbana wa ta\'alayt, falakal-hamdu \'ala ma qadayt, astaghfiruka wa atubu ilayk, wa sallallahu \'ala sayyidina Muhammadin wa \'ala alihi wa sahbihi wa sallam.',
           translation: 'O Allah, guide me among those whom You have guided. Grant me well-being among those whom You have granted well-being. Befriend me among those whom You have befriended. Bless for me in what You have bestowed. Protect me from the evil of what You have decreed, for indeed You decree and none can decree over You. Indeed, he whom You befriend is never humiliated, and he whom You take as an enemy is never honored. Blessed are You, our Lord, and Exalted. All praise is due to You for what You have decreed. I seek Your forgiveness and repent to You. May the peace and blessings of Allah be upon our Master Muhammad and upon his family and companions.',
-          imageKey: '${gender.name}_itidal',
+          imageKey: '${gender.name}_itidal_dua',
           audioPath: 'kunut_safii.mp3',
           note: 'In the Shafi\'i school, reciting Qunut after rising from ruku in the 2nd rakat of Fajr is a confirmed sunnah (ab\'ad sunnah).',
         ));
@@ -750,7 +750,7 @@ class PrayerDatabaseEn {
           : (mezhep == Mezhep.hanbali
               ? 'In the Hanbali school, reciting Qunut after rising from ruku in the final rakat of Witr every day of the year is Sunnah.'
               : null),
-      imageKey: '${gender.name}_itidal',
+      imageKey: hasKunutInVitir ? '${gender.name}_itidal_dua' : '${gender.name}_itidal',
     ));
 
     steps.add(PrayerStep(

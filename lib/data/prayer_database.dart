@@ -1,4 +1,4 @@
-﻿import '../models/prayer_models.dart';
+import '../models/prayer_models.dart';
 import 'prayer_database_en.dart';
 import 'prayer_database_de.dart';
 import 'prayer_database_fr.dart';
@@ -523,7 +523,7 @@ class PrayerDatabaseTr {
           arabicText: 'اللَّهُمَّ اهْدِنِي فِيمَنْ هَدَيْتَ، وَعَافِنِي فِيمَنْ عَافَيْتَ، وَتَوَلَّنِي فِيمَنْ تَوَلَّيْتَ، وَبَارِكْ لِي فِيمَا أَعْطَيْتَ، وَقِنِي شَرَّ مَا قَضَيْتَ، فَإِنَّكَ تَقْضِي وَلَا يُقْضَى عَلَيْكَ، وَإِنَّهُ لَا يَذِلُّ مَنْ وَالَيْتَ، وَلَا يَعِزُّ مَنْ عَادَيْتَ، تَبَارَكْتَ رَبَّنَا وَتَعَالَيْتَ، فَلَكَ الْحَمْدُ عَلَى مَا قَضَيْتَ، أَسْتَغْفِرُكَ وَأَتُوبُ إِلَيْكَ، وَصَلَّى اللَّهُ عَلَى سَيِّدِنَا مُحَمَّدٍ وَعَلَى آلِهِ وَصَحْبِهِ وَسَلَّمَ.',
           transcription: 'Allâhümmehdinî fîmen hedeyt. Ve âfinî fîmen âfeyt. Ve tevelleni fîmen tevelleyt. Ve bârik lî fîmâ a‘tayt. Ve kınî şerra mâ kadayt. Feinneke takdî ve lâ yukdâ aleyk. Ve innehû lâ yezillü men vâleyt. Ve lâ ye‘ızzü men âdeyt. Tebârakte rabbenâ ve te‘âleyt. Felekel-hamdü alâ mâ kadayt. Estağfirüke ve etûbü ileyk. Ve sallallâhu alâ seyyidinâ Muhammedin ve alâ âlihî ve sahbihî ve sellem.',
           translation: 'Allah\'ım! Hidayete erdirdiğin kimseler arasında bana da hidayet ver. Âfiyet verdiğin kimseler arasında bana da âfiyet ver. Dost edindiğin kimseler arasında beni de dost edin. Bana verdiğin nimetleri bereketli kıl. Hükmettiğin şeylerin şerrinden beni koru. Şüphesiz hükmü sen verirsin, senin aleyhine hüküm verilemez. Dost edindiğin kimse asla zelil olmaz. Düşman olduğun kimse de asla aziz olmaz. Rabbimiz! Sen yücesin ve mübareksin. Hükmettiğin her şeye hamdolsun. Senden mağfiret diler ve sana tevbe ederim. Allah’ın salât ve selâmı Efendimiz Hz. Muhammed’e, âline ve ashâbına olsun.',
-          imageKey: '${gender.name}_itidal',
+          imageKey: '${gender.name}_itidal_dua',
           audioPath: 'kunut_safii.mp3',
           note: 'Şafii mezhebinde sabah namazının farzının 2. rekatında rükûdan doğrulunca Kunut okumak müekked sünnettir (eb\'ad sünnet).',
         ));
@@ -921,7 +921,7 @@ class PrayerDatabaseTr {
           : (mezhep == Mezhep.hanbali
               ? 'Hanbelî mezhebinde Vitir namazının son rekatında rükûdan sonra yılın her günü Kunut duası okunması sünnettir.'
               : null),
-      imageKey: '${gender.name}_itidal',
+      imageKey: hasKunutInVitir ? '${gender.name}_itidal_dua' : '${gender.name}_itidal',
     ));
 
     steps.add(PrayerStep(
