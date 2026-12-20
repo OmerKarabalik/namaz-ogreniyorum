@@ -4,7 +4,7 @@ class LocalizationData {
       'app_title': 'Namazı Öğreniyorum',
       'tab_home': 'Ana Sayfa',
       'tab_lessons': 'Dersler',
-      'tab_progress': 'İlerlemem',
+      'tab_progress': 'Kaza Takibi',
       'tab_settings': 'Ayarlar',
       
       // Step 0: Language Select
@@ -96,7 +96,7 @@ class LocalizationData {
       'app_title': 'Learn to Pray',
       'tab_home': 'Home',
       'tab_lessons': 'Lessons',
-      'tab_progress': 'Progress',
+      'tab_progress': 'Qada Tracker',
       'tab_settings': 'Settings',
       
       // Step 0: Language Select
@@ -188,7 +188,7 @@ class LocalizationData {
       'app_title': 'Beten Lernen',
       'tab_home': 'Start',
       'tab_lessons': 'Lektionen',
-      'tab_progress': 'Fortschritt',
+      'tab_progress': 'Nachholgebete',
       'tab_settings': 'Einstellungen',
       
       'select_language': 'Sprache Wählen',
@@ -271,7 +271,7 @@ class LocalizationData {
       'app_title': 'Apprendre à Prier',
       'tab_home': 'Accueil',
       'tab_lessons': 'Leçons',
-      'tab_progress': 'Progrès',
+      'tab_progress': 'Suivi Qada',
       'tab_settings': 'Paramètres',
       
       'select_language': 'Choisir la langue',
@@ -354,7 +354,7 @@ class LocalizationData {
       'app_title': 'Aprender a Orar',
       'tab_home': 'Inicio',
       'tab_lessons': 'Lecciones',
-      'tab_progress': 'Progreso',
+      'tab_progress': 'Seguir Qada',
       'tab_settings': 'Ajustes',
       
       'select_language': 'Seleccionar Idioma',
@@ -437,7 +437,7 @@ class LocalizationData {
       'app_title': 'Belajar Shalat',
       'tab_home': 'Beranda',
       'tab_lessons': 'Pelajaran',
-      'tab_progress': 'Kemajuan',
+      'tab_progress': 'Qadha Shalat',
       'tab_settings': 'Pengaturan',
       
       'select_language': 'Pilih Bahasa',
@@ -520,7 +520,7 @@ class LocalizationData {
       'app_title': 'Обучение Намазу',
       'tab_home': 'Главная',
       'tab_lessons': 'Уроки',
-      'tab_progress': 'Прогресс',
+      'tab_progress': 'Каза-намаз',
       'tab_settings': 'Настройки',
       
       'select_language': 'Выберите Язык',
@@ -603,7 +603,7 @@ class LocalizationData {
       'app_title': 'Impara a Pregare',
       'tab_home': 'Home',
       'tab_lessons': 'Lezioni',
-      'tab_progress': 'Progresso',
+      'tab_progress': 'Qada',
       'tab_settings': 'Impostazioni',
       
       'select_language': 'Seleziona Lingua',
@@ -686,7 +686,7 @@ class LocalizationData {
       'app_title': 'نماز سیکھیں',
       'tab_home': 'ہوم',
       'tab_lessons': 'اسباق',
-      'tab_progress': 'پیش رفت',
+      'tab_progress': 'قضا نماز',
       'tab_settings': 'ترتیبات',
       
       'select_language': 'زبان منتخب کریں',

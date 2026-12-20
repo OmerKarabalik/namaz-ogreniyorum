@@ -8,7 +8,7 @@ import '../providers/app_provider.dart';
 import '../services/ad_service.dart';
 import 'home_screen.dart';
 import 'lessons_tab.dart';
-import 'progress_tab.dart';
+import 'kaza_tracker_screen.dart';
 import 'settings_tab.dart';
 
 class MainLayout extends StatefulWidget {
@@ -209,7 +209,11 @@ class _MainLayoutState extends State<MainLayout> {
       });
     }),
     const LessonsTab(),
-    const ProgressTab(),
+    KazaTrackerScreen(onSettingsTap: () {
+      setState(() {
+        _currentIndex = 3;
+      });
+    }),
     const SettingsTab(),
   ];
 
@@ -227,8 +231,8 @@ class _MainLayoutState extends State<MainLayout> {
     ];
 
     return Scaffold(
-      appBar: _currentIndex == 0
-          ? null // No app bar on home screen to match mockup
+      appBar: (_currentIndex == 0 || _currentIndex == 2)
+          ? null // Custom ornate headers on Home & Kaza Tracker
           : AppBar(
               title: Text(
                 titles[_currentIndex],
@@ -310,8 +314,14 @@ class _MainLayoutState extends State<MainLayout> {
               label: provider.translate('tab_lessons'),
             ),
             BottomNavigationBarItem(
-              icon: const Icon(Icons.bar_chart_outlined),
-              activeIcon: const Icon(Icons.bar_chart),
+              icon: _AscendingBarChartIcon(
+                color: Colors.white.withValues(alpha: 0.6),
+                filled: false,
+              ),
+              activeIcon: const _AscendingBarChartIcon(
+                color: AppColors.premiumGold,
+                filled: true,
+              ),
               label: provider.translate('tab_progress'),
             ),
             BottomNavigationBarItem(
@@ -323,5 +333,53 @@ class _MainLayoutState extends State<MainLayout> {
         ),
       ),
     );
+  }
+}
+
+class _AscendingBarChartIcon extends StatelessWidget {
+  final Color color;
+  final bool filled;
+
+  const _AscendingBarChartIcon({required this.color, required this.filled});
+
+  @override
+  Widget build(BuildContext context) {
+    return SizedBox(
+      width: 24,
+      height: 24,
+      child: CustomPaint(
+        painter: _AscendingBarChartPainter(color: color, filled: filled),
+      ),
+    );
+  }
+}
+
+class _AscendingBarChartPainter extends CustomPainter {
+  final Color color;
+  final bool filled;
+
+  _AscendingBarChartPainter({required this.color, required this.filled});
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final barPaint = Paint()
+      ..color = color
+      ..style = filled ? PaintingStyle.fill : PaintingStyle.stroke
+      ..strokeWidth = 1.7;
+
+    // 3 clean ascending rounded bars (short -> medium -> tall)
+    final bars = [
+      RRect.fromRectAndRadius(const Rect.fromLTRB(4.5, 13.0, 8.2, 19.5), const Radius.circular(1.6)),
+      RRect.fromRectAndRadius(const Rect.fromLTRB(10.2, 9.0, 13.9, 19.5), const Radius.circular(1.6)),
+      RRect.fromRectAndRadius(const Rect.fromLTRB(15.9, 4.5, 19.6, 19.5), const Radius.circular(1.6)),
+    ];
+    for (final bar in bars) {
+      canvas.drawRRect(bar, barPaint);
+    }
+  }
+
+  @override
+  bool shouldRepaint(covariant _AscendingBarChartPainter oldDelegate) {
+    return oldDelegate.color != color || oldDelegate.filled != filled;
   }
 }
